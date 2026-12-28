@@ -1,0 +1,56 @@
+# Pubblica il sito con lo strumento ufficiale di Vercel e il token del proprietario.
+# Non si usa il collegamento Git di Vercel: con il piano gratuito e un repository privato
+# accetta solo i commit scritti dal proprietario, non quelli automatici dei dati.
+name: Sito
+on:
+  push:
+    paths: ["web/**", "schema/**", "data/**", ".github/workflows/deploy.yml"]
+  workflow_run:  # i commit automatici dei dati non fanno partire "push"
+    workflows: [Segnali]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: sito
+env:
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  VERCEL_TELEMETRY_DISABLED: 1
+jobs:
+  deploy:
+    if: github.ref_name == github.event.repository.default_branch && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: token
+        run: |
+          if [ -n "$VERCEL_TOKEN" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Manca il secret VERCEL_TOKEN: il sito non viene pubblicato. Vedi README.md"; fi
+      - if: steps.token.outputs.ok
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.token.outputs.ok
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --global --no-audit --no-fund vercel@69.10.0
+          vercel link --yes --project segnali-long --token "$VERCEL_TOKEN"
+          vercel pull --yes --environment production --token "$VERCEL_TOKEN"
+          vercel build --prod --token "$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token "$VERCEL_TOKEN"
+      - if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Sito: pubblicazione non riuscita"
+          body="Il sito online è rimasto alla versione precedente. Dettagli: $RUN"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

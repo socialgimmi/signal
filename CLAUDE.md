@@ -28,4 +28,5 @@ Leggi `SPEC.md` prima di lavorare: contiene fasi, criteri e schema. Fermati a fi
 - Yahoo risponde 429 dagli indirizzi condivisi: rallentare, mai aggirare.
 - `exchange_calendars` sbaglia Milano al 24 e 31 dicembre 2027: correzione in `engine/calendars.py`.
 - Gli indicatori usano solo medie mobili semplici: il risultato non deve dipendere da quando inizia lo storico.
+- Vercel gratuito blocca i commit non scritti dal proprietario: si pubblica da `deploy.yml` con `VERCEL_TOKEN`, senza collegamento Git.
 - L'imposta 2027 in `costs.toml` è `pending` finché non è in Gazzetta Ufficiale.

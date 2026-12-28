@@ -11,8 +11,8 @@ Il testo della richiesta iniziale è la fonte dei requisiti; qui stanno le scelt
 | 1. Dati | completata; Alpaca scritto ma non provato dal vivo (mancano le chiavi) |
 | 2. Strategie e validazione | eseguita in due giri: nessuna strategia promossa; test finale non usato |
 | 3. Automazione | completata: CI, segnali, recupero e issue provati su GitHub; orari programmati ancora da osservare |
-| 4. Sito | completata, in attesa di ok per la messa online |
-| 5. Messa online | da iniziare |
+| 4. Sito | completata |
+| 5. Messa online | preparata: guida in `README.md`; mancano token Vercel e password, che inserisce l'utente |
 
 ## 1. Principi
 
