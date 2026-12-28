@@ -1,0 +1,690 @@
+{
+ "market": "XNYS",
+ "study": 2,
+ "trials": 52,
+ "cost_date": "2027-01-01",
+ "data": {
+  "tickers_wanted": 725,
+  "tickers_with_data": 624,
+  "missing": [
+   "ABMD",
+   "ACE",
+   "AET",
+   "AGN",
+   "ALXN",
+   "ANDV",
+   "ARG",
+   "ARNC",
+   "ATVI",
+   "BCR",
+   "BHI",
+   "BMS",
+   "BRCM",
+   "BXLT",
+   "CA",
+   "CCE",
+   "CELG",
+   "CERN",
+   "CHK",
+   "CMA",
+   "COL",
+   "CPGX",
+   "CTLT",
+   "CTRA",
+   "CTXS",
+   "CVC",
+   "CXO",
+   "DAY",
+   "DFS",
+   "DISCA",
+   "DISCK",
+   "DISH",
+   "DNB",
+   "DO",
+   "DPS",
+   "DRE",
+   "ENDP",
+   "ESRX",
+   "ESV",
+   "ETFC",
+   "EVHC",
+   "FL",
+   "FLIR",
+   "FRC",
+   "FTR",
+   "GAS",
+   "GGP",
+   "GMCR",
+   "HAR",
+   "HBI",
+   "HES",
+   "HFC",
+   "HOLX",
+   "HOT",
+   "IPG",
+   "JNPR",
+   "JWN",
+   "K",
+   "KSU",
+   "LLL",
+   "LLTC",
+   "LM",
+   "LVLT",
+   "MJN",
+   "MNK",
+   "MON",
+   "MRO",
+   "MXIM",
+   "NBL",
+   "NLSN",
+   "PBCT",
+   "PCP",
+   "PDCO",
+   "PXD",
+   "RAI",
+   "RHT",
+   "RTN",
+   "SCG",
+   "SEE",
+   "SIVB",
+   "SNI",
+   "SRCL",
+   "STJ",
+   "SWN",
+   "TGNA",
+   "TIF",
+   "TSS",
+   "TWC",
+   "TWTR",
+   "TWX",
+   "TYC",
+   "VAR",
+   "VIAB",
+   "WBA",
+   "WCG",
+   "WFM",
+   "WYN",
+   "XEC",
+   "XL",
+   "XLNX",
+   "YHOO"
+  ],
+  "coverage_by_year": {
+   "2016": 0.814,
+   "2017": 0.846,
+   "2018": 0.869,
+   "2019": 0.888,
+   "2020": 0.908,
+   "2021": 0.92,
+   "2022": 0.934,
+   "2023": 0.95,
+   "2024": 0.959
+  },
+  "sessions": 2262,
+  "sessions_publishable": 2015,
+  "publishable_by_year": {
+   "2016": 1.0,
+   "2017": 1.0,
+   "2018": 1.0,
+   "2019": 1.0,
+   "2020": 0.221,
+   "2021": 0.802,
+   "2022": 1.0,
+   "2023": 1.0,
+   "2024": 1.0
+  },
+  "eligible_mean": 391.2,
+  "index_missing": 0,
+  "window": 250
+ },
+ "strategies": {
+  "inversione": {
+   "trades": 2673,
+   "folds": [
+    {
+     "test_start": "2019-01-02",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2019-07-01",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-01-02",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-07-01",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-01-04",
+     "params": {
+      "q": 0.1,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-07-01",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-01-03",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-07-01",
+     "params": {
+      "q": 0.1,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2023-01-03",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2023-07-03",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2024-01-02",
+     "params": {
+      "q": 0.05,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2024-07-01",
+     "params": {
+      "q": 0.1,
+      "vol_min": 1,
+      "stop": 2,
+      "target": 1
+     }
+    }
+   ],
+   "mean": -0.0014736559531669778,
+   "ci": [
+    -0.008702105983419384,
+    0.005391070613274897
+   ],
+   "win_rate": 0.5372240927796483,
+   "profit_factor": 0.9347616145851381,
+   "dsr": 0.009413892325490943,
+   "sharpe_daily": -0.010136167819672361,
+   "random_mean": -0.0010082321394649274,
+   "random_percentile": 23.0,
+   "double_slippage_mean": -0.0024715742419991185,
+   "varied": {
+    "q x0.8": -0.0013833382548431978,
+    "q x1.2": -0.0014151599886541586,
+    "vol_min x0.8": -0.001111019452743598,
+    "vol_min x1.2": -0.0035952213403214594,
+    "stop x0.8": -0.0010093199789713344,
+    "stop x1.2": -0.0017889796916250103,
+    "target x0.8": -0.001664328100742772,
+    "target x1.2": -0.001384832709856986
+   },
+   "max_drawdown": 0.6156108170185614,
+   "by_year": {
+    "2019": [
+     576,
+     0.006649356656639186
+    ],
+    "2020": [
+     176,
+     -0.029162765119563505
+    ],
+    "2021": [
+     248,
+     0.0032096267874557466
+    ],
+    "2022": [
+     981,
+     -0.0061267283088084394
+    ],
+    "2023": [
+     145,
+     0.0022773060128927426
+    ],
+    "2024": [
+     547,
+     0.004109064935623916
+    ]
+   },
+   "criteria": [
+    [
+     "operazioni >= 200",
+     true
+    ],
+    [
+     "limite inferiore al 95% > 0",
+     false
+    ],
+    [
+     "profit factor >= 1,3",
+     false
+    ],
+    [
+     "Deflated Sharpe >= 0,95",
+     false
+    ],
+    [
+     "oltre il 95° percentile casuale",
+     false
+    ],
+    [
+     "slippage doppio > 0",
+     false
+    ],
+    [
+     "parametri ±20% > 0",
+     false
+    ]
+   ],
+   "passed_1_7": false
+  },
+  "salto": {
+   "trades": 319,
+   "folds": [
+    {
+     "test_start": "2019-01-02",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2019-07-01",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-01-02",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-07-01",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2021-01-04",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-07-01",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-01-03",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2022-07-01",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2023-01-03",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2023-07-03",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2024-01-02",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2024-07-01",
+     "params": {
+      "move": 3,
+      "vol_mult": 3,
+      "stop": 3,
+      "target": 3
+     }
+    }
+   ],
+   "mean": 0.0010967098397382132,
+   "ci": [
+    -0.0034503747898140405,
+    0.005682601736904517
+   ],
+   "win_rate": 0.49843260188087773,
+   "profit_factor": 1.072699520503251,
+   "dsr": 0.035590833635752266,
+   "sharpe_daily": 0.004049335737708702,
+   "random_mean": -0.0011895500963873234,
+   "random_percentile": 89.2,
+   "double_slippage_mean": 9.618546713251877e-05,
+   "varied": {
+    "move x0.8": -0.00029514144889397994,
+    "move x1.2": 0.0014247512333228688,
+    "vol_mult x0.8": 0.00035301921533978907,
+    "vol_mult x1.2": 0.0010605651287446012,
+    "stop x0.8": 0.0019489316099954622,
+    "stop x1.2": 0.0013210651634364228,
+    "target x0.8": 0.0005772483628313386,
+    "target x1.2": 0.0009047562030834662
+   },
+   "max_drawdown": 0.3796580241142131,
+   "by_year": {
+    "2019": [
+     81,
+     -0.002491521256704667
+    ],
+    "2020": [
+     14,
+     -0.007893023693827153
+    ],
+    "2021": [
+     41,
+     0.0028884445834976686
+    ],
+    "2022": [
+     27,
+     0.009194656983403379
+    ],
+    "2023": [
+     64,
+     0.006427782731388953
+    ],
+    "2024": [
+     92,
+     -0.0012597181402286997
+    ]
+   },
+   "criteria": [
+    [
+     "operazioni >= 200",
+     true
+    ],
+    [
+     "limite inferiore al 95% > 0",
+     false
+    ],
+    [
+     "profit factor >= 1,3",
+     false
+    ],
+    [
+     "Deflated Sharpe >= 0,95",
+     false
+    ],
+    [
+     "oltre il 95° percentile casuale",
+     false
+    ],
+    [
+     "slippage doppio > 0",
+     true
+    ],
+    [
+     "parametri ±20% > 0",
+     false
+    ]
+   ],
+   "passed_1_7": false
+  }
+ },
+ "experiments": [
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 0,
+   "params": "{\"q\": 0.05, \"vol_min\": 1, \"stop\": 2, \"target\": 1}",
+   "trades": 4327,
+   "mean_net": "-0.001228",
+   "profit_factor": "0.937",
+   "sharpe_daily": "-0.0090"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 1,
+   "params": "{\"q\": 0.05, \"vol_min\": 1, \"stop\": 2, \"target\": 2}",
+   "trades": 4313,
+   "mean_net": "-0.000818",
+   "profit_factor": "0.962",
+   "sharpe_daily": "-0.0078"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 2,
+   "params": "{\"q\": 0.05, \"vol_min\": 1, \"stop\": 3, \"target\": 1}",
+   "trades": 4308,
+   "mean_net": "-0.001281",
+   "profit_factor": "0.934",
+   "sharpe_daily": "-0.0087"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 3,
+   "params": "{\"q\": 0.05, \"vol_min\": 1, \"stop\": 3, \"target\": 2}",
+   "trades": 4288,
+   "mean_net": "-0.001075",
+   "profit_factor": "0.951",
+   "sharpe_daily": "-0.0088"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 4,
+   "params": "{\"q\": 0.1, \"vol_min\": 1, \"stop\": 2, \"target\": 1}",
+   "trades": 4348,
+   "mean_net": "-0.001236",
+   "profit_factor": "0.936",
+   "sharpe_daily": "-0.0088"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 5,
+   "params": "{\"q\": 0.1, \"vol_min\": 1, \"stop\": 2, \"target\": 2}",
+   "trades": 4341,
+   "mean_net": "-0.000799",
+   "profit_factor": "0.963",
+   "sharpe_daily": "-0.0081"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 6,
+   "params": "{\"q\": 0.1, \"vol_min\": 1, \"stop\": 3, \"target\": 1}",
+   "trades": 4341,
+   "mean_net": "-0.001262",
+   "profit_factor": "0.935",
+   "sharpe_daily": "-0.0088"
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "config": 7,
+   "params": "{\"q\": 0.1, \"vol_min\": 1, \"stop\": 3, \"target\": 2}",
+   "trades": 4334,
+   "mean_net": "-0.001179",
+   "profit_factor": "0.947",
+   "sharpe_daily": "-0.0097"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 0,
+   "params": "{\"move\": 2, \"vol_mult\": 3, \"stop\": 2, \"target\": 2}",
+   "trades": 811,
+   "mean_net": "-0.000578",
+   "profit_factor": "0.959",
+   "sharpe_daily": "-0.0040"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 1,
+   "params": "{\"move\": 2, \"vol_mult\": 3, \"stop\": 2, \"target\": 3}",
+   "trades": 806,
+   "mean_net": "-0.000230",
+   "profit_factor": "0.984",
+   "sharpe_daily": "0.0063"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 2,
+   "params": "{\"move\": 2, \"vol_mult\": 3, \"stop\": 3, \"target\": 2}",
+   "trades": 811,
+   "mean_net": "-0.000450",
+   "profit_factor": "0.968",
+   "sharpe_daily": "-0.0006"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 3,
+   "params": "{\"move\": 2, \"vol_mult\": 3, \"stop\": 3, \"target\": 3}",
+   "trades": 806,
+   "mean_net": "-0.000148",
+   "profit_factor": "0.990",
+   "sharpe_daily": "0.0055"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 4,
+   "params": "{\"move\": 3, \"vol_mult\": 3, \"stop\": 2, \"target\": 2}",
+   "trades": 553,
+   "mean_net": "0.000957",
+   "profit_factor": "1.073",
+   "sharpe_daily": "0.0303"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 5,
+   "params": "{\"move\": 3, \"vol_mult\": 3, \"stop\": 2, \"target\": 3}",
+   "trades": 553,
+   "mean_net": "0.001183",
+   "profit_factor": "1.088",
+   "sharpe_daily": "0.0169"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 6,
+   "params": "{\"move\": 3, \"vol_mult\": 3, \"stop\": 3, \"target\": 2}",
+   "trades": 553,
+   "mean_net": "0.001007",
+   "profit_factor": "1.076",
+   "sharpe_daily": "0.0267"
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "config": 7,
+   "params": "{\"move\": 3, \"vol_mult\": 3, \"stop\": 3, \"target\": 3}",
+   "trades": 553,
+   "mean_net": "0.001228",
+   "profit_factor": "1.090",
+   "sharpe_daily": "0.0140"
+  }
+ ]
+}

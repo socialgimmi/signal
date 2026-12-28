@@ -9,7 +9,7 @@ Il testo della richiesta iniziale è la fonte dei requisiti; qui stanno le scelt
 |---|---|
 | 0. Fonti e specifica | in attesa di ok; Alpaca e Sparcero da provare con chiavi |
 | 1. Dati | completata; Alpaca scritto ma non provato dal vivo (mancano le chiavi) |
-| 2. Strategie e validazione | eseguita: nessuna strategia promossa; test finale non usato; in attesa di decisione |
+| 2. Strategie e validazione | eseguita in due giri: nessuna strategia promossa; test finale non usato; in attesa di decisione |
 | 3. Automazione | da iniziare |
 | 4. Sito | da iniziare |
 | 5. Messa online | da iniziare |

@@ -18,10 +18,8 @@ def num(x: float, d: int = 2) -> str:
     return f"{x:.{d}f}".replace(".", ",")
 
 
-def main() -> None:
-    res = {m: json.loads((R / f"results_{m}.json").read_text(encoding="utf-8")) for m in NAMES}
-    cols = [(m, f) for m in NAMES for f, x in FAMILIES.items() if x.study == 1]
-    w = {(m, f): res[m]["strategies"][f] for m, f in cols}
+def tables(w: dict, cols: list[tuple[str, str]]) -> tuple[str, str]:
+    """Tabella dei criteri e tabella dei dettagli per le strategie indicate."""
     values = [
         ("Operazioni fuori campione", ">= 200", lambda x: str(x["trades"])),
         ("Guadagno medio netto, limite inferiore al 95%", "> 0", lambda x: pct(x["ci"][0])),
@@ -54,6 +52,14 @@ def main() -> None:
         found = [w[c]["by_year"].get(y) for c in cols]
         cells = [f"{pct(v[1])} ({v[0]})" if v else "-" for v in found]
         extra.append(f"| {y}, media netta (operazioni) | " + " | ".join(cells) + " |")
+    return "\n".join(lines), "\n".join(extra)
+
+
+def main() -> None:
+    res = {k: json.loads((R / f"results_{k}.json").read_text(encoding="utf-8")) for k in ("XMIL", "XNYS", "XNYS_2")}
+    first = {(m, f): x for m in NAMES for f, x in res[m]["strategies"].items()}
+    second = {("XNYS", f): x for f, x in res["XNYS_2"]["strategies"].items()}
+    (lines, extra), (lines2, extra2) = tables(first, list(first)), tables(second, list(second))
     quality = ["| | Italia | USA |", "|---|---|---|"]
     d = [res[m]["data"] for m in NAMES]
     for label, a, b in (("Titoli con storico", "tickers_with_data", "tickers_wanted"),
@@ -63,10 +69,11 @@ def main() -> None:
         quality.append(f"| Quota pubblicabile {y} | "
                        + " | ".join(num(x["publishable_by_year"][y] * 100, 0) + "%" for x in d) + " |")
     text = (R / "report_template.md").read_text(encoding="utf-8")
-    for key, block in (("CRITERI", lines), ("DETTAGLI", extra), ("DATI", quality)):
-        text = text.replace(f"<!-- {key} -->", "\n".join(block))
+    for key, block in (("CRITERI", lines), ("DETTAGLI", extra), ("CRITERI2", lines2), ("DETTAGLI2", extra2),
+                       ("DATI", "\n".join(quality))):
+        text = text.replace(f"<!-- {key} -->", block)
     (R / "report.md").write_text(text.replace("<!-- FINALE -->", f"{FINAL_START:%Y-%m-%d}"), encoding="utf-8")
-    rows = [r for m in NAMES for r in res[m]["experiments"]]
+    rows = [{"study": x.get("study", 1), **r} for x in res.values() for r in x["experiments"]]
     with (R / "experiments.csv").open("w", newline="", encoding="utf-8") as fh:
         out = csv.DictWriter(fh, list(rows[0]), lineterminator="\n")
         out.writeheader()
