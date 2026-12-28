@@ -1,0 +1,599 @@
+{
+ "schema_version": 1,
+ "criteria_fixed_on": "2026-12-28",
+ "validated_through": "2024-12-27",
+ "strategies": [
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "label": "Ritracciamento in trend",
+   "study": 1,
+   "rule": "Compra titoli sopra la media a 200 sedute dopo un calo breve e netto.",
+   "promoted": false,
+   "trades": 3013,
+   "mean": -0.00755203150828249,
+   "ci": [
+    -0.010182063478829413,
+    -0.005029937278888557
+   ],
+   "win_rate": 0.4875539329571855,
+   "win_rate_ci": [
+    0.4697330448252896,
+    0.5054065183523065
+   ],
+   "profit_factor": 0.5457352073195746,
+   "max_drawdown": 0.9083020756598394,
+   "random_mean": -0.007780491354705202,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "3013",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-1,02%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,55",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,00",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "66,6",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,95%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,79%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "label": "Rottura di massimo con volumi",
+   "study": 1,
+   "rule": "Compra titoli che chiudono sopra il massimo recente con volumi molto superiori al solito.",
+   "promoted": false,
+   "trades": 892,
+   "mean": -0.006618001574887618,
+   "ci": [
+    -0.010236530755778173,
+    -0.003382462539811815
+   ],
+   "win_rate": 0.46300448430493274,
+   "win_rate_ci": [
+    0.43051009872999524,
+    0.4958161625197615
+   ],
+   "profit_factor": 0.63776879771032,
+   "max_drawdown": 0.8417799895776186,
+   "random_mean": -0.006033534130255217,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "892",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-1,02%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,64",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,00",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "27,1",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,86%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,79%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "label": "Forza relativa",
+   "study": 1,
+   "rule": "Compra i titoli che hanno reso più dell'indice, solo se l'indice è sopra la media a 200 sedute.",
+   "promoted": false,
+   "trades": 2091,
+   "mean": -0.006286132959665237,
+   "ci": [
+    -0.010014151504575313,
+    -0.0028247911493357145
+   ],
+   "win_rate": 0.4481109516977523,
+   "win_rate_ci": [
+    0.42690984100779006,
+    0.4695023745983923
+   ],
+   "profit_factor": 0.6733435754889638,
+   "max_drawdown": 0.7039849046313786,
+   "random_mean": -0.00654795482785039,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "2091",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-1,00%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,67",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,00",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "64,8",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,83%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,74%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XNYS",
+   "family": "ritracciamento",
+   "label": "Ritracciamento in trend",
+   "study": 1,
+   "rule": "Compra titoli sopra la media a 200 sedute dopo un calo breve e netto.",
+   "promoted": false,
+   "trades": 5703,
+   "mean": -0.00173576821564936,
+   "ci": [
+    -0.0038969201665482456,
+    0.00041988058354486436
+   ],
+   "win_rate": 0.49745747852007716,
+   "win_rate_ci": [
+    0.48448672361235356,
+    0.510431656459734
+   ],
+   "profit_factor": 0.8838594384627096,
+   "max_drawdown": 0.5397545883980145,
+   "random_mean": -0.0015583412660221557,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "5703",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-0,39%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,88",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,02",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "33,2",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,27%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,18%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XNYS",
+   "family": "rottura",
+   "label": "Rottura di massimo con volumi",
+   "study": 1,
+   "rule": "Compra titoli che chiudono sopra il massimo recente con volumi molto superiori al solito.",
+   "promoted": false,
+   "trades": 3197,
+   "mean": -0.00165541012926295,
+   "ci": [
+    -0.004210195049650061,
+    0.0008016113559691325
+   ],
+   "win_rate": 0.4748201438848921,
+   "win_rate_ci": [
+    0.45755047839826807,
+    0.4921502503100816
+   ],
+   "profit_factor": 0.8910863200233703,
+   "max_drawdown": 0.540919803912016,
+   "random_mean": -0.0029686174741180727,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "3197",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-0,42%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,89",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,01",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "99,1",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,27%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,25%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XNYS",
+   "family": "forza_relativa",
+   "label": "Forza relativa",
+   "study": 1,
+   "rule": "Compra i titoli che hanno reso più dell'indice, solo se l'indice è sopra la media a 200 sedute.",
+   "promoted": false,
+   "trades": 4537,
+   "mean": -0.003879742670364231,
+   "ci": [
+    -0.006530264352114475,
+    -0.0014032853081268452
+   ],
+   "win_rate": 0.46947322018955256,
+   "win_rate_ci": [
+    0.4549830230880494,
+    0.4840150692479616
+   ],
+   "profit_factor": 0.7753848273889854,
+   "max_drawdown": 0.6630639040621102,
+   "random_mean": -0.002163317049122674,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "4537",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-0,65%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,78",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,00",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "0,0",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,49%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,39%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XNYS",
+   "family": "inversione",
+   "label": "Inversione in volatilità",
+   "study": 2,
+   "rule": "Compra i titoli scesi molto più dell'indice in 5 sedute, senza notizie, quando il mercato è agitato.",
+   "promoted": false,
+   "trades": 2673,
+   "mean": -0.0014736559531669778,
+   "ci": [
+    -0.008702105983419384,
+    0.005391070613274897
+   ],
+   "win_rate": 0.5372240927796483,
+   "win_rate_ci": [
+    0.5182816447863463,
+    0.5560596983846504
+   ],
+   "profit_factor": 0.9347616145851381,
+   "max_drawdown": 0.6156108170185614,
+   "random_mean": -0.0010082321394649274,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "2673",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-0,87%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "0,93",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,01",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "23,0",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "-0,25%",
+     "passed": false
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,36%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  },
+  {
+   "market": "XNYS",
+   "family": "salto",
+   "label": "Salto con volumi",
+   "study": 2,
+   "rule": "Compra titoli saliti molto più dell'indice in una seduta, con volumi eccezionali.",
+   "promoted": false,
+   "trades": 319,
+   "mean": 0.0010967098397382132,
+   "ci": [
+    -0.0034503747898140405,
+    0.005682601736904517
+   ],
+   "win_rate": 0.49843260188087773,
+   "win_rate_ci": [
+    0.4439094836234103,
+    0.5529930221255389
+   ],
+   "profit_factor": 1.072699520503251,
+   "max_drawdown": 0.3796580241142131,
+   "random_mean": -0.0011895500963873234,
+   "criteria": [
+    {
+     "label": "Operazioni fuori campione",
+     "threshold": ">= 200",
+     "value": "319",
+     "passed": true
+    },
+    {
+     "label": "Guadagno medio netto, limite inferiore al 95%",
+     "threshold": "> 0",
+     "value": "-0,35%",
+     "passed": false
+    },
+    {
+     "label": "Profit factor netto",
+     "threshold": ">= 1,3",
+     "value": "1,07",
+     "passed": false
+    },
+    {
+     "label": "Deflated Sharpe Ratio",
+     "threshold": ">= 0,95",
+     "value": "0,04",
+     "passed": false
+    },
+    {
+     "label": "Percentile rispetto a ingressi casuali",
+     "threshold": "> 95",
+     "value": "89,2",
+     "passed": false
+    },
+    {
+     "label": "Guadagno medio con slippage doppio",
+     "threshold": "> 0",
+     "value": "+0,01%",
+     "passed": true
+    },
+    {
+     "label": "Peggior guadagno medio con parametri ±20%",
+     "threshold": "> 0",
+     "value": "-0,03%",
+     "passed": false
+    },
+    {
+     "label": "Test finale di 24 mesi",
+     "threshold": "media > 0, profit factor >= 1,1",
+     "value": "non eseguito",
+     "passed": null
+    }
+   ]
+  }
+ ],
+ "data": [
+  {
+   "market": "XMIL",
+   "tickers_with_data": 100,
+   "tickers_wanted": 100,
+   "sessions_publishable": 1524,
+   "sessions": 2287
+  },
+  {
+   "market": "XNYS",
+   "tickers_with_data": 624,
+   "tickers_wanted": 725,
+   "sessions_publishable": 2015,
+   "sessions": 2262
+  }
+ ]
+}
