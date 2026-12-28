@@ -66,13 +66,16 @@ def reversal(p: Panel, q: Params) -> pd.DataFrame:
     agitated = (vol > q["vol_min"] * vol.rolling(200).median()).reindex(i.index, fill_value=False)
     move, volume = _shock(p)
     news = ((move.abs() > 3) & (volume > 2.5)).astype(float).rolling(5).max() > 0
-    return (-rel).where((rel < 0) & (rank <= q["q"]) & ~news).where(agitated, axis=0)
+    # Se in una delle 5 sedute la variazione non è calcolabile, la notizia è ignota: titolo escluso.
+    checked = (move.notna() & volume.notna()).astype(float).rolling(5).min() > 0
+    return (-rel).where((rel < 0) & (rank <= q["q"]) & checked & ~news).where(agitated, axis=0)
 
 
 def jump(p: Panel, q: Params) -> pd.DataFrame:
     move, volume = _shock(p)
     h, low = p.adj["high"], p.adj["low"]
-    strong = p.adj["close"] >= low + 0.75 * (h - low)
+    # Tolleranza: la parità esatta non deve dipendere dall'arrotondamento di rettifiche successive.
+    strong = p.adj["close"] >= low + 0.75 * (h - low) - 1e-9 * p.adj["close"]
     return move.where((move > q["move"]) & (volume > q["vol_mult"]) & strong)
 
 

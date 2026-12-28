@@ -1,14 +1,11 @@
 """Validazione di un mercato dai dati in .cache/. Stampa e salva solo metriche, mai prezzi.
 
-Uso: uv run python scripts/validate.py XMIL|XNYS [--study=2] [--data | --final]
---study sceglie il giro di ricerca; il Deflated Sharpe conta comunque i tentativi di tutti i giri.
---data mostra solo la qualità dei dati, senza calcolare alcun rendimento.
---final esegue anche il test finale, una sola volta, per le strategie che superano i criteri 1-7.
+Il Deflated Sharpe conta i tentativi di tutti i giri di ricerca. Opzioni: --help
 """
+import argparse
 import datetime as dt
 import json
 import pickle
-import sys
 from pathlib import Path
 
 import pandas as pd
@@ -24,9 +21,18 @@ START = dt.date(2014, 6, 2)
 
 
 def main() -> None:
-    market, final = sys.argv[1], "--final" in sys.argv
-    study = next((int(a[8:]) for a in sys.argv if a.startswith("--study=")), 1)
+    a = argparse.ArgumentParser()
+    a.add_argument("market", choices=["XMIL", "XNYS"])
+    a.add_argument("--study", type=int, choices=[1, 2], default=1, help="giro di ricerca")
+    a.add_argument("--mode", choices=["data", "walk-forward", "final"], default="data",
+                   help="data: solo qualità, nessun rendimento; final: anche il test finale, una sola volta")
+    a.add_argument("--overwrite", action="store_true", help="riscrive un risultato già salvato")
+    args = a.parse_args()
+    market, study, final = args.market, args.study, args.mode == "final"
     folder, out = Path(".cache/prices") / market, Path("research")
+    target = out / f"results_{market}{'' if study == 1 else f'_{study}'}{'_final' if final else ''}.json"
+    if args.mode != "data" and target.exists() and not args.overwrite:
+        raise SystemExit(f"{target} esiste già")
     files = {p.stem: p for p in folder.glob("*.pkl")}
     load = {t: pickle.loads(p.read_bytes()) for t, p in files.items()}  # file creati da scripts/download.py
     index = load.pop(BENCHMARK[market])
@@ -39,7 +45,8 @@ def main() -> None:
     panel = build(market, histories, index, members, sessions)
 
     active = sessions >= pd.Timestamp("2016-01-01")
-    expected, present = members.sum(axis=1), members[list(histories)].sum(axis=1)
+    started = pd.DataFrame({t: sessions >= h.bars.index.min() for t, h in histories.items()}, index=sessions)
+    expected, present = members.sum(axis=1), (members[list(histories)] & started).sum(axis=1)
     used = panel.index_close[active]
     data: dict = {
         "tickers_wanted": len(wanted), "tickers_with_data": len(histories),
@@ -53,7 +60,7 @@ def main() -> None:
         "index_missing": int(used.isna().sum()), "window": WINDOW,
     }
     out.mkdir(exist_ok=True)
-    if "--data" in sys.argv:
+    if args.mode == "data":
         reasons: dict = {}
         for t, h in histories.items():
             listed = (sessions >= h.bars.index.min()).cumsum() >= WINDOW
@@ -96,7 +103,7 @@ def main() -> None:
              "sharpe_daily": f"{t['sharpe_daily']:.4f}"} for (f, n), t in trials.items() if FAMILIES[f].study == study]
     result["experiments"] = rows
     text = json.dumps(result, indent=1, ensure_ascii=False, default=float)
-    (out / f"results_{market}{'' if study == 1 else f'_{study}'}.json").write_text(text + "\n", encoding="utf-8")
+    target.write_text(text + "\n", encoding="utf-8")
     print(text)
 
 

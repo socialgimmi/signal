@@ -207,3 +207,11 @@ def test_salto_e_notizia(data):
     assert list(candidates(p, "salto", q).iloc[-1].dropna().index) == ["T01"]
     r = candidates(p, "inversione", {"q": 0.1, "vol_min": 0, "stop": 2, "target": 1}).iloc[-1].dropna()
     assert len(r) and "T02" not in r.index
+
+
+def test_notizia_non_verificabile_esclude(data):
+    hs, index, members, i = data
+    q = {"q": 0.1, "vol_min": 0, "stop": 2, "target": 1}
+    hole = make_history(index.bars.drop(i[-3]))
+    c = candidates(build("XMIL", hs, hole, members, i), "inversione", q)
+    assert not c.iloc[-1].notna().any() and c.iloc[-10].notna().any()

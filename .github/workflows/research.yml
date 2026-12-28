@@ -3,23 +3,29 @@ name: Ricerca
 on:
   workflow_dispatch:
     inputs:
-      mode:
-        description: --data = solo qualità; vuoto = walk-forward; --final = anche il test finale, una sola volta
+      market:
+        type: choice
+        options: [XMIL, XNYS]
+        required: true
+      study:
+        description: Giro di ricerca
         type: string
-        default: "--data"
+        default: "1"
+      mode:
+        description: data = solo qualità; final = anche il test finale, una sola volta
+        type: choice
+        options: [data, walk-forward, final]
+        default: data
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        market: [XMIL, XNYS]
     env:
       PYTHONPATH: .
       MODE: ${{ inputs.mode }}
+      STUDY: ${{ inputs.study }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -28,18 +34,18 @@ jobs:
         id: prices
         with:
           path: .cache/prices
-          key: prices-${{ matrix.market }}-20261224
+          key: prices-${{ inputs.market }}-20261224
       - if: steps.prices.outputs.cache-hit != 'true'
-        run: uv run python scripts/download.py ${{ matrix.market }} | grep -v '^[^ ]* [0-9]*$' || true
+        run: uv run python scripts/download.py ${{ inputs.market }} | grep -v '^[^ ]* [0-9]*$' || true
       - if: steps.prices.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
           path: .cache/prices
-          key: prices-${{ matrix.market }}-20261224
-      - run: uv run python scripts/validate.py ${{ matrix.market }} $MODE
+          key: prices-${{ inputs.market }}-20261224
+      - run: uv run python scripts/validate.py ${{ inputs.market }} --study "$STUDY" --mode "$MODE"
       - uses: actions/upload-artifact@v4
         with:
-          name: ricerca-${{ matrix.market }}
+          name: ricerca-${{ inputs.market }}
           path: |
             research/results_*.json
             research/final_test.lock
