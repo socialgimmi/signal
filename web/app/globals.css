@@ -31,7 +31,7 @@ p { margin: 0 0 12px; max-width: 70ch; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
 .card > :last-child { margin-bottom: 0; }
 .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.stack { display: grid; gap: 12px; }
+.stack { display: grid; gap: 12px; align-content: start; }
 .row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
 .tag { display: inline-block; font-size: .8rem; padding: 1px 8px; border: 1px solid var(--axis); border-radius: 4px; white-space: nowrap; }
 .stale { background: var(--alert); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 5; }
