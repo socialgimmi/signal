@@ -1,15 +1,11 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T14:57:15Z",
+ "generated_at": "2026-12-28T18:13:58Z",
  "markets": [
   {
    "market": "XMIL",
-   "last_completed_session": "2026-12-23",
+   "last_completed_session": "2026-12-28",
    "upcoming_closes": [
-    {
-     "session": "2026-12-28",
-     "settled_at": "2026-12-28T17:15:00Z"
-    },
     {
      "session": "2026-12-29",
      "settled_at": "2026-12-29T17:15:00Z"
@@ -65,13 +61,18 @@
     {
      "session": "2027-01-19",
      "settled_at": "2027-01-19T17:15:00Z"
+    },
+    {
+     "session": "2027-01-20",
+     "settled_at": "2027-01-20T17:15:00Z"
     }
    ],
-   "publishable": true,
-   "valid_share": 0.9697,
+   "publishable": false,
+   "valid_share": 0.899,
    "tickers": 100,
    "excluded": {
-    "ILLIQUID": 40,
+    "ILLIQUID": 36,
+    "INCONSISTENT_BAR": 7,
     "MISSING_SESSION": 1,
     "UNEXPLAINED_MOVE": 3
    },
@@ -82,7 +83,7 @@
    "open_prices": {},
    "processed_session": "2026-12-23",
    "processed_at": "2026-12-28T14:57:15Z",
-   "message": "Nessuna strategia ha superato la validazione: non si pubblicano segnali operativi."
+   "message": "Solo il 90% dei titoli supera i controlli sui dati, meno del 90% richiesto."
   },
   {
    "market": "XNYS",
@@ -220,6 +221,12 @@
    "market": "XNYS",
    "session": "2026-12-24",
    "result": "ok"
+  },
+  {
+   "at": "2026-12-28T18:13:58Z",
+   "market": "XMIL",
+   "session": "2026-12-28",
+   "result": "non pubblicabile"
   }
  ]
 }
