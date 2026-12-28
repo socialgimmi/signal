@@ -51,14 +51,14 @@ def main() -> None:
         extra.append(f"| {label} | " + " | ".join(show(w[c]) for c in cols) + " |")
     years = sorted({y for c in cols for y in w[c]["by_year"]})
     for y in years:
-        cells = [pct(w[c]["by_year"][y][1]) + f" ({w[c]['by_year'][y][0]})" if y in w[c]["by_year"] else "-" for c in cols]
+        found = [w[c]["by_year"].get(y) for c in cols]
+        cells = [f"{pct(v[1])} ({v[0]})" if v else "-" for v in found]
         extra.append(f"| {y}, media netta (operazioni) | " + " | ".join(cells) + " |")
     quality = ["| | Italia | USA |", "|---|---|---|"]
     d = [res[m]["data"] for m in NAMES]
-    quality.append("| Titoli con storico | " + " | ".join(f"{x['tickers_with_data']} su {x['tickers_wanted']}" for x in d)
-                   + " |")
-    quality.append("| Sedute pubblicabili | " + " | ".join(f"{x['sessions_publishable']} su {x['sessions']}" for x in d)
-                   + " |")
+    for label, a, b in (("Titoli con storico", "tickers_with_data", "tickers_wanted"),
+                        ("Sedute pubblicabili", "sessions_publishable", "sessions")):
+        quality.append(f"| {label} | " + " | ".join(f"{x[a]} su {x[b]}" for x in d) + " |")
     for y in d[0]["publishable_by_year"]:
         quality.append(f"| Quota pubblicabile {y} | "
                        + " | ".join(num(x["publishable_by_year"][y] * 100, 0) + "%" for x in d) + " |")

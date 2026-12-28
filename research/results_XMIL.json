@@ -1,0 +1,975 @@
+{
+ "market": "XMIL",
+ "cost_date": "2027-01-01",
+ "data": {
+  "tickers_wanted": 100,
+  "tickers_with_data": 100,
+  "missing": [],
+  "coverage_by_year": {
+   "2016": 1.0,
+   "2017": 1.0,
+   "2018": 1.0,
+   "2019": 1.0,
+   "2020": 1.0,
+   "2021": 1.0,
+   "2022": 1.0,
+   "2023": 1.0,
+   "2024": 1.0
+  },
+  "sessions": 2287,
+  "sessions_publishable": 1524,
+  "publishable_by_year": {
+   "2016": 0.492,
+   "2017": 0.618,
+   "2018": 0.726,
+   "2019": 0.032,
+   "2020": 0.282,
+   "2021": 1.0,
+   "2022": 0.992,
+   "2023": 0.85,
+   "2024": 1.0
+  },
+  "eligible_mean": 32.3,
+  "index_missing": 1,
+  "window": 250
+ },
+ "strategies": {
+  "ritracciamento": {
+   "trades": 3013,
+   "folds": [
+    {
+     "test_start": "2019-01-02",
+     "params": {
+      "trend": 200,
+      "rsi_max": 15,
+      "stop": 3,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2019-07-01",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 3,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2020-01-02",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 3,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2020-07-01",
+     "params": {
+      "trend": 200,
+      "rsi_max": 15,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-01-04",
+     "params": {
+      "trend": 200,
+      "rsi_max": 15,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2021-07-01",
+     "params": {
+      "trend": 200,
+      "rsi_max": 15,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-01-03",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-07-01",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2023-01-02",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2023-07-03",
+     "params": {
+      "trend": 200,
+      "rsi_max": 5,
+      "stop": 2,
+      "target": 1
+     }
+    },
+    {
+     "test_start": "2024-01-02",
+     "params": {
+      "trend": 200,
+      "rsi_max": 15,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2024-07-01",
+     "params": {
+      "trend": 200,
+      "rsi_max": 10,
+      "stop": 3,
+      "target": 1
+     }
+    }
+   ],
+   "mean": -0.00755203150828249,
+   "ci": [
+    -0.010182063478829413,
+    -0.005029937278888557
+   ],
+   "win_rate": 0.4875539329571855,
+   "profit_factor": 0.5457352073195746,
+   "dsr": 1.4412256542977417e-20,
+   "sharpe_daily": -0.15135711545062216,
+   "random_mean": -0.007780491354705202,
+   "random_percentile": 66.60000000000001,
+   "double_slippage_mean": -0.009530953463868156,
+   "varied": {
+    "trend x0.8": -0.007507253341933593,
+    "trend x1.2": -0.007918228288237098,
+    "rsi_max x0.8": -0.007667165563558124,
+    "rsi_max x1.2": -0.007495687271868453,
+    "stop x0.8": -0.007565810407882997,
+    "stop x1.2": -0.007649874547143251,
+    "target x0.8": -0.007622145821891213,
+    "target x1.2": -0.00749470572384478
+   },
+   "max_drawdown": 0.9083020756598394,
+   "by_year": {
+    "2019": [
+     6,
+     0.006790915639044696
+    ],
+    "2020": [
+     253,
+     -0.014834255781039878
+    ],
+    "2021": [
+     952,
+     -0.005684094228290491
+    ],
+    "2022": [
+     412,
+     -0.013805945152314262
+    ],
+    "2023": [
+     626,
+     -0.005891026367655761
+    ],
+    "2024": [
+     764,
+     -0.0055691886144604635
+    ]
+   },
+   "criteria": [
+    [
+     "operazioni >= 200",
+     true
+    ],
+    [
+     "limite inferiore al 95% > 0",
+     false
+    ],
+    [
+     "profit factor >= 1,3",
+     false
+    ],
+    [
+     "Deflated Sharpe >= 0,95",
+     false
+    ],
+    [
+     "oltre il 95° percentile casuale",
+     false
+    ],
+    [
+     "slippage doppio > 0",
+     false
+    ],
+    [
+     "parametri ±20% > 0",
+     false
+    ]
+   ],
+   "passed_1_7": false
+  },
+  "rottura": {
+   "trades": 892,
+   "folds": [
+    {
+     "test_start": "2019-01-02",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2019-07-01",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-01-02",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-07-01",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-01-04",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2021-07-01",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2022-01-03",
+     "params": {
+      "n": 20,
+      "vol_mult": 2,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2022-07-01",
+     "params": {
+      "n": 20,
+      "vol_mult": 1.5,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2023-01-02",
+     "params": {
+      "n": 20,
+      "vol_mult": 1.5,
+      "stop": 2,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2023-07-03",
+     "params": {
+      "n": 20,
+      "vol_mult": 1.5,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2024-01-02",
+     "params": {
+      "n": 20,
+      "vol_mult": 1.5,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2024-07-01",
+     "params": {
+      "n": 55,
+      "vol_mult": 1.5,
+      "stop": 3,
+      "target": 2
+     }
+    }
+   ],
+   "mean": -0.006618001574887618,
+   "ci": [
+    -0.010236530755778173,
+    -0.003382462539811815
+   ],
+   "win_rate": 0.46300448430493274,
+   "profit_factor": 0.63776879771032,
+   "dsr": 8.052481671704505e-11,
+   "sharpe_daily": -0.09672221939048867,
+   "random_mean": -0.006033534130255217,
+   "random_percentile": 27.1,
+   "double_slippage_mean": -0.008598436431885828,
+   "varied": {
+    "n x0.8": -0.0074335924625006525,
+    "n x1.2": -0.006632350479780342,
+    "vol_mult x0.8": -0.007006321845305378,
+    "vol_mult x1.2": -0.007939747957822173,
+    "stop x0.8": -0.006917440976454495,
+    "stop x1.2": -0.006314350364080423,
+    "target x0.8": -0.00711474471550092,
+    "target x1.2": -0.0063249525673199445
+   },
+   "max_drawdown": 0.8417799895776186,
+   "by_year": {
+    "2019": [
+     3,
+     -0.010271091801675255
+    ],
+    "2020": [
+     59,
+     -0.015027706386338312
+    ],
+    "2021": [
+     204,
+     -0.005056882975334951
+    ],
+    "2022": [
+     117,
+     -0.010540954627468268
+    ],
+    "2023": [
+     236,
+     -0.008545396960918885
+    ],
+    "2024": [
+     273,
+     -0.0025794870016182915
+    ]
+   },
+   "criteria": [
+    [
+     "operazioni >= 200",
+     true
+    ],
+    [
+     "limite inferiore al 95% > 0",
+     false
+    ],
+    [
+     "profit factor >= 1,3",
+     false
+    ],
+    [
+     "Deflated Sharpe >= 0,95",
+     false
+    ],
+    [
+     "oltre il 95° percentile casuale",
+     false
+    ],
+    [
+     "slippage doppio > 0",
+     false
+    ],
+    [
+     "parametri ±20% > 0",
+     false
+    ]
+   ],
+   "passed_1_7": false
+  },
+  "forza_relativa": {
+   "trades": 2091,
+   "folds": [
+    {
+     "test_start": "2019-01-02",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2019-07-01",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-01-02",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2020-07-01",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2021-01-04",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 2,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2021-07-01",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2022-01-03",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2022-07-01",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2023-01-02",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2023-07-03",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 3
+     }
+    },
+    {
+     "test_start": "2024-01-02",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 2
+     }
+    },
+    {
+     "test_start": "2024-07-01",
+     "params": {
+      "n": 120,
+      "trend": 200,
+      "stop": 3,
+      "target": 2
+     }
+    }
+   ],
+   "mean": -0.006286132959665237,
+   "ci": [
+    -0.010014151504575313,
+    -0.0028247911493357145
+   ],
+   "win_rate": 0.4481109516977523,
+   "profit_factor": 0.6733435754889638,
+   "dsr": 6.290926627686129e-11,
+   "sharpe_daily": -0.09172715950307479,
+   "random_mean": -0.00654795482785039,
+   "random_percentile": 64.8,
+   "double_slippage_mean": -0.00826775239937781,
+   "varied": {
+    "n x0.8": -0.006679698428301823,
+    "n x1.2": -0.0073887931443786465,
+    "trend x0.8": -0.006780815754638216,
+    "trend x1.2": -0.006012240115361702,
+    "stop x0.8": -0.005858567576273565,
+    "stop x1.2": -0.005881368079598293,
+    "target x0.8": -0.006159782901576928,
+    "target x1.2": -0.006285158064553141
+   },
+   "max_drawdown": 0.7039849046313786,
+   "by_year": {
+    "2020": [
+     185,
+     -0.017196431388196688
+    ],
+    "2021": [
+     665,
+     -0.0028274796816342516
+    ],
+    "2022": [
+     177,
+     -0.010484921530226005
+    ],
+    "2023": [
+     489,
+     -0.00826628610053666
+    ],
+    "2024": [
+     575,
+     -0.0037993829731207225
+    ]
+   },
+   "criteria": [
+    [
+     "operazioni >= 200",
+     true
+    ],
+    [
+     "limite inferiore al 95% > 0",
+     false
+    ],
+    [
+     "profit factor >= 1,3",
+     false
+    ],
+    [
+     "Deflated Sharpe >= 0,95",
+     false
+    ],
+    [
+     "oltre il 95° percentile casuale",
+     false
+    ],
+    [
+     "slippage doppio > 0",
+     false
+    ],
+    [
+     "parametri ±20% > 0",
+     false
+    ]
+   ],
+   "passed_1_7": false
+  }
+ },
+ "experiments": [
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 0,
+   "params": "{\"trend\": 200, \"rsi_max\": 5, \"stop\": 2, \"target\": 1}",
+   "trades": 4138,
+   "mean_net": "-0.007566",
+   "profit_factor": "0.513",
+   "sharpe_daily": "-0.1633"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 1,
+   "params": "{\"trend\": 200, \"rsi_max\": 5, \"stop\": 2, \"target\": 2}",
+   "trades": 4056,
+   "mean_net": "-0.008078",
+   "profit_factor": "0.558",
+   "sharpe_daily": "-0.1318"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 2,
+   "params": "{\"trend\": 200, \"rsi_max\": 5, \"stop\": 3, \"target\": 1}",
+   "trades": 4060,
+   "mean_net": "-0.007603",
+   "profit_factor": "0.515",
+   "sharpe_daily": "-0.1519"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 3,
+   "params": "{\"trend\": 200, \"rsi_max\": 5, \"stop\": 3, \"target\": 2}",
+   "trades": 3970,
+   "mean_net": "-0.008136",
+   "profit_factor": "0.561",
+   "sharpe_daily": "-0.1270"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 4,
+   "params": "{\"trend\": 200, \"rsi_max\": 10, \"stop\": 2, \"target\": 1}",
+   "trades": 4293,
+   "mean_net": "-0.007466",
+   "profit_factor": "0.518",
+   "sharpe_daily": "-0.1627"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 5,
+   "params": "{\"trend\": 200, \"rsi_max\": 10, \"stop\": 2, \"target\": 2}",
+   "trades": 4197,
+   "mean_net": "-0.007930",
+   "profit_factor": "0.564",
+   "sharpe_daily": "-0.1315"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 6,
+   "params": "{\"trend\": 200, \"rsi_max\": 10, \"stop\": 3, \"target\": 1}",
+   "trades": 4216,
+   "mean_net": "-0.007585",
+   "profit_factor": "0.517",
+   "sharpe_daily": "-0.1509"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 7,
+   "params": "{\"trend\": 200, \"rsi_max\": 10, \"stop\": 3, \"target\": 2}",
+   "trades": 4117,
+   "mean_net": "-0.008041",
+   "profit_factor": "0.565",
+   "sharpe_daily": "-0.1253"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 8,
+   "params": "{\"trend\": 200, \"rsi_max\": 15, \"stop\": 2, \"target\": 1}",
+   "trades": 4444,
+   "mean_net": "-0.007334",
+   "profit_factor": "0.524",
+   "sharpe_daily": "-0.1636"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 9,
+   "params": "{\"trend\": 200, \"rsi_max\": 15, \"stop\": 2, \"target\": 2}",
+   "trades": 4345,
+   "mean_net": "-0.007653",
+   "profit_factor": "0.576",
+   "sharpe_daily": "-0.1341"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 10,
+   "params": "{\"trend\": 200, \"rsi_max\": 15, \"stop\": 3, \"target\": 1}",
+   "trades": 4374,
+   "mean_net": "-0.007461",
+   "profit_factor": "0.522",
+   "sharpe_daily": "-0.1535"
+  },
+  {
+   "market": "XMIL",
+   "family": "ritracciamento",
+   "config": 11,
+   "params": "{\"trend\": 200, \"rsi_max\": 15, \"stop\": 3, \"target\": 2}",
+   "trades": 4271,
+   "mean_net": "-0.007846",
+   "profit_factor": "0.573",
+   "sharpe_daily": "-0.1263"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 0,
+   "params": "{\"n\": 20, \"vol_mult\": 1.5, \"stop\": 2, \"target\": 2}",
+   "trades": 1548,
+   "mean_net": "-0.007548",
+   "profit_factor": "0.586",
+   "sharpe_daily": "-0.1018"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 1,
+   "params": "{\"n\": 20, \"vol_mult\": 1.5, \"stop\": 2, \"target\": 3}",
+   "trades": 1470,
+   "mean_net": "-0.007637",
+   "profit_factor": "0.585",
+   "sharpe_daily": "-0.0928"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 2,
+   "params": "{\"n\": 20, \"vol_mult\": 1.5, \"stop\": 3, \"target\": 2}",
+   "trades": 1539,
+   "mean_net": "-0.007382",
+   "profit_factor": "0.596",
+   "sharpe_daily": "-0.0990"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 3,
+   "params": "{\"n\": 20, \"vol_mult\": 1.5, \"stop\": 3, \"target\": 3}",
+   "trades": 1461,
+   "mean_net": "-0.007496",
+   "profit_factor": "0.594",
+   "sharpe_daily": "-0.0902"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 4,
+   "params": "{\"n\": 20, \"vol_mult\": 2, \"stop\": 2, \"target\": 2}",
+   "trades": 939,
+   "mean_net": "-0.007601",
+   "profit_factor": "0.601",
+   "sharpe_daily": "-0.0882"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 5,
+   "params": "{\"n\": 20, \"vol_mult\": 2, \"stop\": 2, \"target\": 3}",
+   "trades": 889,
+   "mean_net": "-0.007884",
+   "profit_factor": "0.590",
+   "sharpe_daily": "-0.0878"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 6,
+   "params": "{\"n\": 20, \"vol_mult\": 2, \"stop\": 3, \"target\": 2}",
+   "trades": 935,
+   "mean_net": "-0.007620",
+   "profit_factor": "0.605",
+   "sharpe_daily": "-0.0919"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 7,
+   "params": "{\"n\": 20, \"vol_mult\": 2, \"stop\": 3, \"target\": 3}",
+   "trades": 884,
+   "mean_net": "-0.007715",
+   "profit_factor": "0.600",
+   "sharpe_daily": "-0.0859"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 8,
+   "params": "{\"n\": 55, \"vol_mult\": 1.5, \"stop\": 2, \"target\": 2}",
+   "trades": 1062,
+   "mean_net": "-0.007936",
+   "profit_factor": "0.563",
+   "sharpe_daily": "-0.0845"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 9,
+   "params": "{\"n\": 55, \"vol_mult\": 1.5, \"stop\": 2, \"target\": 3}",
+   "trades": 1011,
+   "mean_net": "-0.008186",
+   "profit_factor": "0.557",
+   "sharpe_daily": "-0.0877"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 10,
+   "params": "{\"n\": 55, \"vol_mult\": 1.5, \"stop\": 3, \"target\": 2}",
+   "trades": 1060,
+   "mean_net": "-0.007370",
+   "profit_factor": "0.586",
+   "sharpe_daily": "-0.0729"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 11,
+   "params": "{\"n\": 55, \"vol_mult\": 1.5, \"stop\": 3, \"target\": 3}",
+   "trades": 1008,
+   "mean_net": "-0.007580",
+   "profit_factor": "0.579",
+   "sharpe_daily": "-0.0784"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 12,
+   "params": "{\"n\": 55, \"vol_mult\": 2, \"stop\": 2, \"target\": 2}",
+   "trades": 654,
+   "mean_net": "-0.008241",
+   "profit_factor": "0.574",
+   "sharpe_daily": "-0.0734"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 13,
+   "params": "{\"n\": 55, \"vol_mult\": 2, \"stop\": 2, \"target\": 3}",
+   "trades": 623,
+   "mean_net": "-0.008408",
+   "profit_factor": "0.572",
+   "sharpe_daily": "-0.0740"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 14,
+   "params": "{\"n\": 55, \"vol_mult\": 2, \"stop\": 3, \"target\": 2}",
+   "trades": 652,
+   "mean_net": "-0.007874",
+   "profit_factor": "0.590",
+   "sharpe_daily": "-0.0703"
+  },
+  {
+   "market": "XMIL",
+   "family": "rottura",
+   "config": 15,
+   "params": "{\"n\": 55, \"vol_mult\": 2, \"stop\": 3, \"target\": 3}",
+   "trades": 621,
+   "mean_net": "-0.007685",
+   "profit_factor": "0.597",
+   "sharpe_daily": "-0.0676"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 0,
+   "params": "{\"n\": 60, \"trend\": 200, \"stop\": 2, \"target\": 2}",
+   "trades": 3028,
+   "mean_net": "-0.008348",
+   "profit_factor": "0.567",
+   "sharpe_daily": "-0.1280"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 1,
+   "params": "{\"n\": 60, \"trend\": 200, \"stop\": 2, \"target\": 3}",
+   "trades": 2915,
+   "mean_net": "-0.007973",
+   "profit_factor": "0.589",
+   "sharpe_daily": "-0.1220"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 2,
+   "params": "{\"n\": 60, \"trend\": 200, \"stop\": 3, \"target\": 2}",
+   "trades": 2920,
+   "mean_net": "-0.008260",
+   "profit_factor": "0.572",
+   "sharpe_daily": "-0.1223"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 3,
+   "params": "{\"n\": 60, \"trend\": 200, \"stop\": 3, \"target\": 3}",
+   "trades": 2809,
+   "mean_net": "-0.007825",
+   "profit_factor": "0.596",
+   "sharpe_daily": "-0.1120"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 4,
+   "params": "{\"n\": 120, \"trend\": 200, \"stop\": 2, \"target\": 2}",
+   "trades": 2884,
+   "mean_net": "-0.006674",
+   "profit_factor": "0.648",
+   "sharpe_daily": "-0.1025"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 5,
+   "params": "{\"n\": 120, \"trend\": 200, \"stop\": 2, \"target\": 3}",
+   "trades": 2764,
+   "mean_net": "-0.006590",
+   "profit_factor": "0.659",
+   "sharpe_daily": "-0.0937"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 6,
+   "params": "{\"n\": 120, \"trend\": 200, \"stop\": 3, \"target\": 2}",
+   "trades": 2776,
+   "mean_net": "-0.006442",
+   "profit_factor": "0.661",
+   "sharpe_daily": "-0.0869"
+  },
+  {
+   "market": "XMIL",
+   "family": "forza_relativa",
+   "config": 7,
+   "params": "{\"n\": 120, \"trend\": 200, \"stop\": 3, \"target\": 3}",
+   "trades": 2665,
+   "mean_net": "-0.006416",
+   "profit_factor": "0.672",
+   "sharpe_daily": "-0.0859"
+  }
+ ]
+}
