@@ -209,12 +209,15 @@ def process(market: str, now: dt.datetime, store: Store, registry: list[dict], c
     signals, late = [], too_late(market, session, now)
     live = [{**e, "state": current_state(e, store, session)} for e in registry if e["market"] == market]
     live = [e for e in live if e["state"] != "bocciata"]
-    if not late:
+    published = store.signals_path(market, session)
+    if published.exists():  # valgono i segnali già pubblicati, anche se la fonte ha poi rivisto i dati
+        signals = read(published, "signals_file")["signals"]
+    elif not late:
         for e in live:
             busy = {s["ticker"] for s in still_open if s["strategy"] == e["family"]}
             row = candidates(data.panel, e["family"], e["params"]).iloc[-1]
             signals += [make_signal(data, costs, e, t, names[t]) for t in pick(row, busy)]
-    if not store.signals_path(market, session).exists():
+    if not published.exists():
         store.add_signals(market, session, stamp(now), signals)
     if signals:
         text = f"{len(signals)} nuovi segnali." if len(signals) > 1 else "Un nuovo segnale."

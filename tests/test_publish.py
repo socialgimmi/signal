@@ -98,6 +98,14 @@ def test_un_segnale_non_si_sovrascrive(data, tmp_path):
         store.add_signals("XMIL", data[3][-1].date(), "2026-12-23T20:00:00Z", [])
 
 
+def test_valgono_i_segnali_pubblicati(data, tmp_path):
+    """Ripresa dopo un'interruzione: con dati rivisti dalla fonte i segnali restano quelli già pubblicati."""
+    session = data[3][-1]
+    Store(tmp_path).add_signals("XMIL", session.date(), "2026-12-23T19:00:00Z", [])
+    status, _ = go(Store(tmp_path), Fake(*data[:2]), data, evening(session))
+    assert status["new_signals"] == 0 and status["open_prices"] == {} and Store(tmp_path).signals("XMIL") == []
+
+
 def test_fonte_non_raggiungibile(data, tmp_path):
     broken = list(data[0])[:4]
     status, result = go(Store(tmp_path), Fake(*data[:2], broken), data, evening(data[3][-1]))

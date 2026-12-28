@@ -36,7 +36,7 @@ jobs:
           ALPACA_API_KEY_ID: ${{ secrets.ALPACA_API_KEY_ID }}
           ALPACA_API_SECRET_KEY: ${{ secrets.ALPACA_API_SECRET_KEY }}
       # Anche se un mercato non è pubblicabile, lo stato aggiornato va salvato: il sito deve spiegarlo.
-      - if: always() && steps.engine.outcome != 'skipped'
+      - if: ${{ !cancelled() && steps.engine.outcome != 'skipped' }}
         run: |
           git add data
           git diff --cached --quiet && exit 0
