@@ -42,5 +42,4 @@ jobs:
           name: ricerca-${{ matrix.market }}
           path: |
             research/results_*.json
-            research/experiments_*.csv
             research/final_test.lock

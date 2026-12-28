@@ -4,7 +4,6 @@ Uso: uv run python scripts/validate.py XMIL|XNYS [--data | --final]
 --data mostra solo la qualità dei dati, senza calcolare alcun rendimento.
 --final esegue anche il test finale, una sola volta, per le strategie che superano i criteri 1-7.
 """
-import csv
 import datetime as dt
 import json
 import pickle
@@ -90,11 +89,7 @@ def main() -> None:
     rows = [{"market": market, "family": f, "config": n, "params": json.dumps(t["params"]), "trades": t["trades"],
              "mean_net": f"{t['mean']:.6f}", "profit_factor": f"{t['profit_factor']:.3f}",
              "sharpe_daily": f"{t['sharpe_daily']:.4f}"} for (f, n), t in trials.items()]
-    (out / f"experiments_{market}.csv").unlink(missing_ok=True)
-    with (out / f"experiments_{market}.csv").open("w", newline="") as fh:
-        w_ = csv.DictWriter(fh, list(rows[0]), lineterminator="\n")
-        w_.writeheader()
-        w_.writerows(rows)
+    result["experiments"] = rows
     text = json.dumps(result, indent=1, ensure_ascii=False, default=float)
     (out / f"results_{market}.json").write_text(text + "\n", encoding="utf-8")
     print(text)
