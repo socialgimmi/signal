@@ -40,7 +40,7 @@ def main() -> None:
     active = sessions >= pd.Timestamp("2016-01-01")
     expected, present = members.sum(axis=1), members[list(histories)].sum(axis=1)
     used = panel.index_close[active]
-    data = {
+    data: dict = {
         "tickers_wanted": len(wanted), "tickers_with_data": len(histories),
         "missing": sorted(set(wanted) - set(histories)),
         "coverage_by_year": {int(y): round(float(v), 3) for y, v in
