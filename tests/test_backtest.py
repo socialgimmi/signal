@@ -102,6 +102,8 @@ def test_dati_futuri_e_coerenza_con_la_produzione(data, family):
     """Il Panel costruito come in produzione, con i soli dati fino a T, dà gli stessi segnali del backtest."""
     hs, index, members, i = data
     q = FAMILIES[family].configs()[-1]
+    if family == "salto":  # nei dati casuali i salti veri sono troppo rari
+        q = {**q, "move": 0.5, "vol_mult": 1}
     full = candidates(build("XMIL", hs, index, members, i), family, q)
     assert full.iloc[WINDOW:].notna().any(axis=None)
     for k in (-1, -2, -3, -4, -11, -12, -13, -14, -40, -90):
@@ -188,3 +190,20 @@ def test_variante_senza_operazioni_non_passa():
     w = {"trades": 300, "ci": [0.1, 1], "profit_factor": 2, "dsr": 1, "random_percentile": 99,
          "double_slippage_mean": 1, "varied": {"a": 0.1, "b": float("nan")}}
     assert not criteria(w)[-1][1]
+
+
+def test_salto_e_notizia(data):
+    """Un salto con volumi dà un segnale; un crollo con volumi è una notizia ed esclude l'inversione."""
+    hs, index, members, i = data
+    calm = {t: h for t, h in hs.items() if t not in ("T01", "T02")}
+    for t, k in (("T01", 1.10), ("T02", 0.85)):
+        b = hs[t].bars.copy()
+        b.loc[i[-1], ["open", "low"]] = b["close"].iloc[-2] * min(k, 1)
+        b.loc[i[-1], ["high", "close"]] = b["close"].iloc[-2] * max(k, 0.85) + 1e-9
+        b.loc[i[-1], "volume"] = b["volume"].iloc[-21:-1].median() * 5
+        calm[t] = make_history(b)
+    p = build("XMIL", calm, index, members, i)
+    q = {"move": 2, "vol_mult": 3, "stop": 2, "target": 2}
+    assert list(candidates(p, "salto", q).iloc[-1].dropna().index) == ["T01"]
+    r = candidates(p, "inversione", {"q": 0.1, "vol_min": 0, "stop": 2, "target": 1}).iloc[-1].dropna()
+    assert len(r) and "T02" not in r.index

@@ -1,6 +1,7 @@
 """Validazione di un mercato dai dati in .cache/. Stampa e salva solo metriche, mai prezzi.
 
-Uso: uv run python scripts/validate.py XMIL|XNYS [--data | --final]
+Uso: uv run python scripts/validate.py XMIL|XNYS [--study=2] [--data | --final]
+--study sceglie il giro di ricerca; il Deflated Sharpe conta comunque i tentativi di tutti i giri.
 --data mostra solo la qualità dei dati, senza calcolare alcun rendimento.
 --final esegue anche il test finale, una sola volta, per le strategie che superano i criteri 1-7.
 """
@@ -24,6 +25,7 @@ START = dt.date(2014, 6, 2)
 
 def main() -> None:
     market, final = sys.argv[1], "--final" in sys.argv
+    study = next((int(a[8:]) for a in sys.argv if a.startswith("--study=")), 1)
     folder, out = Path(".cache/prices") / market, Path("research")
     files = {p.stem: p for p in folder.glob("*.pkl")}
     load = {t: pickle.loads(p.read_bytes()) for t, p in files.items()}  # file creati da scripts/download.py
@@ -74,8 +76,11 @@ def main() -> None:
     lab = Lab(panel, costs, costs.validation_date(dt.date(2026, 12, 28)))
     trials = all_trials(lab)
     sharpes = [t["sharpe_daily"] for t in trials.values()]
-    result: dict = {"market": market, "cost_date": str(lab.cost_date), "data": data, "strategies": {}}
-    for family in FAMILIES:
+    result: dict = {"market": market, "study": study, "trials": len(trials),
+                    "cost_date": str(lab.cost_date), "data": data, "strategies": {}}
+    for family, spec in FAMILIES.items():
+        if spec.study != study or market not in spec.markets:
+            continue
         w = walk_forward(lab, family, sharpes)
         w["criteria"] = criteria(w)
         w["passed_1_7"] = all(ok for _, ok in w["criteria"])
@@ -88,10 +93,10 @@ def main() -> None:
             w["final"] = final_test(lab, family)
     rows = [{"market": market, "family": f, "config": n, "params": json.dumps(t["params"]), "trades": t["trades"],
              "mean_net": f"{t['mean']:.6f}", "profit_factor": f"{t['profit_factor']:.3f}",
-             "sharpe_daily": f"{t['sharpe_daily']:.4f}"} for (f, n), t in trials.items()]
+             "sharpe_daily": f"{t['sharpe_daily']:.4f}"} for (f, n), t in trials.items() if FAMILIES[f].study == study]
     result["experiments"] = rows
     text = json.dumps(result, indent=1, ensure_ascii=False, default=float)
-    (out / f"results_{market}.json").write_text(text + "\n", encoding="utf-8")
+    (out / f"results_{market}{'' if study == 1 else f'_{study}'}.json").write_text(text + "\n", encoding="utf-8")
     print(text)
 
 

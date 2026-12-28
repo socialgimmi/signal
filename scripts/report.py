@@ -20,7 +20,7 @@ def num(x: float, d: int = 2) -> str:
 
 def main() -> None:
     res = {m: json.loads((R / f"results_{m}.json").read_text(encoding="utf-8")) for m in NAMES}
-    cols = [(m, f) for m in NAMES for f in FAMILIES]
+    cols = [(m, f) for m in NAMES for f, x in FAMILIES.items() if x.study == 1]
     w = {(m, f): res[m]["strategies"][f] for m, f in cols}
     values = [
         ("Operazioni fuori campione", ">= 200", lambda x: str(x["trades"])),

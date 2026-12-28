@@ -50,11 +50,39 @@ def strength(p: Panel, q: Params) -> pd.DataFrame:
     return rel.where((rel > 0) & (rank > 0.8)).where(i > average, axis=0)
 
 
+def _shock(p: Panel) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Variazione di T meno l'indice, in ATR della seduta precedente, e volume rispetto alla mediana."""
+    c, v, i = p.adj["close"], p.adj["volume"], p.index_close
+    rel = c.pct_change(fill_method=None).sub(i.pct_change(fill_method=None), axis=0)
+    return rel / atr_pct(p).shift(), v / v.shift().rolling(20).median()
+
+
+def reversal(p: Panel, q: Params) -> pd.DataFrame:
+    c, i = p.adj["close"], p.index_close
+    rel = c.pct_change(5, fill_method=None).sub(i.pct_change(5, fill_method=None), axis=0)
+    rank = rel.where(p.eligible).rank(axis=1, pct=True)
+    known = i.dropna()
+    vol = known.pct_change().rolling(20).std()
+    agitated = (vol > q["vol_min"] * vol.rolling(200).median()).reindex(i.index, fill_value=False)
+    move, volume = _shock(p)
+    news = ((move.abs() > 3) & (volume > 2.5)).astype(float).rolling(5).max() > 0
+    return (-rel).where((rel < 0) & (rank <= q["q"]) & ~news).where(agitated, axis=0)
+
+
+def jump(p: Panel, q: Params) -> pd.DataFrame:
+    move, volume = _shock(p)
+    h, low = p.adj["high"], p.adj["low"]
+    strong = p.adj["close"] >= low + 0.75 * (h - low)
+    return move.where((move > q["move"]) & (volume > q["vol_mult"]) & strong)
+
+
 @dataclass(frozen=True)
 class Family:
     label: str
     score: Callable[[Panel, Params], pd.DataFrame]
     grid: dict[str, list[float]]
+    markets: tuple[str, ...] = ("XMIL", "XNYS")
+    study: int = 1  # giro di ricerca
 
     def configs(self) -> list[Params]:
         return [dict(zip(self.grid, v, strict=True)) for v in product(*self.grid.values())]
@@ -67,6 +95,10 @@ FAMILIES = {
                       {"n": [20, 55], "vol_mult": [1.5, 2], "stop": [2, 3], "target": [2, 3]}),
     "forza_relativa": Family("Forza relativa", strength,
                              {"n": [60, 120], "trend": [200], "stop": [2, 3], "target": [2, 3]}),
+    "inversione": Family("Inversione in volatilità", reversal,
+                         {"q": [0.05, 0.10], "vol_min": [1], "stop": [2, 3], "target": [1, 2]}, ("XNYS",), 2),
+    "salto": Family("Salto con volumi", jump,
+                    {"move": [2, 3], "vol_mult": [3], "stop": [2, 3], "target": [2, 3]}, ("XNYS",), 2),
 }
 
 

@@ -210,6 +210,8 @@ def all_trials(lab: Lab) -> dict[tuple[str, int], dict]:
     dev = (int(lab.panel.sessions.searchsorted(DEV_START)), b)
     out = {}
     for family, f in FAMILIES.items():
+        if lab.panel.market not in f.markets:
+            continue
         for n, q in enumerate(f.configs()):
             t = lab.run(family, q).between(*dev)
             d = _mean_of(lab.daily(t.between(a, b), q))[a:min(b + HOLD, len(lab.panel.sessions))]
