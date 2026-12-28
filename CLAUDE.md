@@ -4,9 +4,11 @@ Leggi `SPEC.md` prima di lavorare: contiene fasi, criteri e schema. Fermati a fi
 
 ## Comandi
 
-- `scripts/check.sh`: lint, tipi e test (lo lancia anche l'hook `Stop`)
+- `scripts/check.sh`: lint, tipi e test di motore e sito (lo lancia anche l'hook `Stop`)
 - `uv run pytest tests/test_quality.py -q`: un solo file
 - `uv run python scripts/probe_sources.py yahoo:IT`: prova reale di una fonte
+- `uv run python -m engine.publish`: elabora l'ultima seduta conclusa e scrive `data/`
+- `npm run dev --prefix web`: sito in locale (serve `SITE_PASSWORD`)
 
 ## Decisioni
 
@@ -16,7 +18,8 @@ Leggi `SPEC.md` prima di lavorare: contiene fasi, criteri e schema. Fermati a fi
 - Yahoo si chiama direttamente, non con `yfinance`, che si presenta come un browser.
 - Emittente non verificato in `issuers.csv`: imposta applicata e segnalata. Mai dedurre la sede dalla quotazione.
 - Nel repository non entrano storici di prezzi. La cache sta in `.cache/`, ignorata da git.
-- Dati sintetici solo in `tests/`.
+- Dati sintetici solo in `tests/`. `DATA_DIR` serve a provare il sito con altri dati e blocca la build su Vercel.
+- `data/` è scritto solo dal motore: segnali ed esiti pubblicati non si modificano a mano.
 
 ## Trappole
 

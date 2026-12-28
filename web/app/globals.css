@@ -20,7 +20,7 @@ header.site nav { display: flex; gap: 4px; flex: 1; margin-left: -10px; }
 header.site nav a { padding: 10px; color: var(--ink-2); text-decoration: none; border-bottom: 2px solid transparent; }
 header.site nav a[aria-current] { color: var(--ink); border-color: var(--series); font-weight: 600; }
 button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; min-height: 40px; padding: 0 12px; cursor: pointer; }
-main { padding-block: 24px 40px; }
+main.wrap { padding-block: 24px 40px; }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 4px; }
 h2 { font-size: 1.15rem; margin: 36px 0 12px; }
 h3 { font-size: 1rem; margin: 0 0 4px; }
@@ -49,6 +49,8 @@ table { border-collapse: collapse; width: 100%; font-size: .92rem; font-variant-
 th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 tr:last-child > * { border-bottom: 0; }
 thead th { color: var(--ink-2); font-weight: 500; font-size: .85rem; }
+td.d { white-space: nowrap; }
+td .small { display: block; color: var(--ink-2); }
 .n { text-align: right; white-space: nowrap; }
 details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; }
 details + details { margin-top: 8px; }

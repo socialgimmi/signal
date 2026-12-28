@@ -25,6 +25,7 @@ export interface MarketStatus {
   market: Market; last_completed_session: string; processed_session: string | null; processed_at: string | null;
   publishable: boolean; valid_share: number; tickers: number; excluded: Record<string, number>;
   new_signals: number; message: string; sources: string[];
+  open_prices: Record<string, { price: number; session: string }>;
   upcoming_closes: { session: string; settled_at: string }[];
 }
 export interface Status {

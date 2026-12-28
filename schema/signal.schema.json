@@ -418,7 +418,8 @@
        "new_signals",
        "message",
        "sources",
-       "upcoming_closes"
+       "upcoming_closes",
+       "open_prices"
       ],
       "properties": {
        "market": {
@@ -504,6 +505,27 @@
          }
         },
         "minItems": 1
+       },
+       "open_prices": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "price",
+          "session"
+         ],
+         "properties": {
+          "price": {
+           "type": "number",
+           "exclusiveMinimum": 0
+          },
+          "session": {
+           "type": "string",
+           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+         }
+        }
        }
       }
      },

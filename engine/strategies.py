@@ -119,7 +119,7 @@ def pick(row: pd.Series, open_tickers: set[str]) -> list[str]:
 # Testi mostrati nel sito: motivo del segnale e cosa lo invaliderebbe.
 TEXTS = {
     "ritracciamento": ("Il titolo è in un trend rialzista di lungo periodo e ha avuto un calo breve e netto.",
-        "Una chiusura sotto lo stop, o la fine del trend di lungo periodo."),
+        "La discesa sotto lo stop, o la fine del trend di lungo periodo."),
     "rottura": ("Il titolo ha chiuso sopra il massimo recente con volumi molto superiori al solito.",
         "Il ritorno sotto il livello appena superato."),
     "forza_relativa": ("Il titolo ha reso più dell'indice negli ultimi mesi e il mercato è in un trend rialzista.",
@@ -128,5 +128,5 @@ TEXTS = {
         "In cinque sedute il titolo ha perso molto più dell'indice, senza notizie evidenti, a mercato agitato.",
         "Una notizia negativa sulla società che spiega il calo."),
     "salto": ("Il titolo è salito molto più dell'indice con volumi eccezionali e ha chiuso vicino ai massimi.",
-        "Il recupero al ribasso del salto, cioè una discesa sotto lo stop."),
+        "La perdita di gran parte del salto, cioè una discesa sotto lo stop."),
 }

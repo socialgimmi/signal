@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Price } from "@/components/quotes";
+import { lastClose } from "@/lib/data";
 import { FLAGS, MARKET, day, money, num } from "@/lib/format";
 import type { Signal } from "@/lib/types";
 
@@ -21,7 +22,7 @@ export function SignalCard({ s, valid }: { s: Signal; valid: boolean }) {
         <div><dt>Uscita entro</dt><dd>{day(s.exit_deadline_session)}</dd></div>
         <div><dt>Rendimento/rischio netto</dt><dd>{num(s.net_risk_reward)}</dd></div>
       </dl>
-      <div className="small"><Price ticker={s.ticker} currency={s.currency} close={s.last_close} session={s.signal_session} /></div>
+      <div className="small"><Price ticker={s.ticker} currency={s.currency} close={s.last_close} last={lastClose(s)} /></div>
       <p className="muted small">{s.flags.map((f) => FLAGS[f]).join(". ")}</p>
     </article>
   );

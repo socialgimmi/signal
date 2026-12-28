@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const PAGES = [["/", "Oggi"], ["/risultati", "Risultati"], ["/metodo", "Metodo e stato"]] as const;
+const PAGES = [["/", "Oggi"], ["/risultati", "Risultati"], ["/metodo", "Metodo"]] as const;
 
 export function Nav() {
   const path = usePathname();
@@ -20,7 +20,7 @@ export function Nav() {
             <Link key={href} href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
           ))}
         </nav>
-        <button type="button" onClick={toggle}>Cambia tema</button>
+        <button type="button" onClick={toggle} aria-label="Cambia tema chiaro o scuro">Tema</button>
       </div>
     </header>
   );

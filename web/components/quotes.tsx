@@ -19,13 +19,13 @@ export function Quotes({ children }: { children: ReactNode }) {
   return <Context value={state}>{children}</Context>;
 }
 
-export function Price({ ticker, currency, close, session }:
-  { ticker: string; currency: string; close: number; session: string }) {
+export function Price({ ticker, currency, close, last }:
+  { ticker: string; currency: string; close: number; last: { price: number; session: string } }) {
   const state = useContext(Context);
   if (!state) return <span className="muted">Carico la quotazione…</span>;
   const q = state.quotes[ticker];
   if (!q || !q.live) {
-    return <span>{money(close, currency)} <span className="muted small">chiusura del {day(session)}; quotazione non disponibile</span></span>;
+    return <span>{money(last.price, currency)} <span className="muted small">ultima chiusura, {day(last.session)}; quotazione non disponibile</span></span>;
   }
   return (
     <span>

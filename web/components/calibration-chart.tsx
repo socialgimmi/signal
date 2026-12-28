@@ -14,7 +14,7 @@ export function CalibrationChart({ bins }: { bins: Bin[] }) {
   return (
     <div className="chart" ref={ref}>
       <p className="tip" aria-live="polite">
-        {b ? `Previsti ${pct(b.predicted, 0, false)}, osservati ${pct(b.observed, 0, false)} su ${b.n} segnali` : "Tocca un punto per i valori."}
+        {b ? `Previsti ${pct(b.predicted, 0, false)}, osservati ${pct(b.observed, 0, false)} su ${b.n} segnali` : "In verticale la frequenza osservata. Tocca un punto per i valori."}
       </p>
       <svg height={S} viewBox={`0 0 ${S} ${S}`} style={{ width: S }} role="img" aria-label="Probabilità prevista e frequenza osservata">
         {[0, 0.5, 1].map((p) => (

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PriceChart } from "@/components/price-chart";
 import { Price, Quotes } from "@/components/quotes";
-import { data, outcomes } from "@/lib/data";
+import { data, lastClose, outcomes } from "@/lib/data";
 import { EXCHANGE, FLAGS, day, money, num, pct, time } from "@/lib/format";
 import { isStale } from "@/lib/freshness";
 
@@ -51,7 +51,7 @@ export default async function Detail({ params }: Props) {
           <div><dt>Costi andata e ritorno</dt><dd>{pct(s.costs.buy + s.costs.sell, 2, false)}</dd></div>
           <div><dt>Imposta sull&apos;acquisto</dt><dd>{pct(s.costs.tax, 2, false)}, {s.costs.tax_status}</dd></div>
         </dl>
-        {!o && <Quotes><Price ticker={s.ticker} currency={s.currency} close={s.last_close} session={s.signal_session} /></Quotes>}
+        {!o && <Quotes><Price ticker={s.ticker} currency={s.currency} close={s.last_close} last={lastClose(s)} /></Quotes>}
       </div>
       <h2>Prezzo</h2>
       <div className="card"><PriceChart s={s} /></div>

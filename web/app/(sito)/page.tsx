@@ -19,7 +19,7 @@ export default function Today() {
   return (
     <>
       <h1>Oggi</h1>
-      <p className="muted">{day(now.toISOString().slice(0, 10))}. Orari di Roma.</p>
+      <p className="muted">{new Intl.DateTimeFormat("it-IT", { dateStyle: "full", timeZone: "Europe/Rome" }).format(now)}. Orari di Roma.</p>
       <Quotes>
         {fresh.length > 0 ? (
           <section>

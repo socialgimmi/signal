@@ -196,7 +196,8 @@ def process(market: str, now: dt.datetime, store: Store, registry: list[dict], c
     kept = {"processed_session": previous["processed_session"] if previous else None,
             "processed_at": previous["processed_at"] if previous else None}
     status = {**base, "publishable": publishable, "valid_share": round(share, 4), "tickers": len(names),
-              "excluded": dict(sorted(excluded.items())), "new_signals": 0, "sources": data.sources}
+              "excluded": dict(sorted(excluded.items())), "new_signals": 0, "sources": data.sources,
+              "open_prices": previous["open_prices"] if previous else {}}
     if not publishable:
         text = f"Solo il {share * 100:.0f}% dei titoli supera i controlli sui dati, meno del 90% richiesto."
         return {**status, **kept, "message": text}, "non pubblicabile"
@@ -223,6 +224,10 @@ def process(market: str, now: dt.datetime, store: Store, registry: list[dict], c
         text = "Elaborazione riuscita dopo l'apertura successiva: nessun segnale pubblicato."
     else:
         text = "Nessun titolo soddisfa oggi le condizioni delle strategie."
+    closes = {t: data.panel.raw_close[t].dropna() for t in {s["ticker"] for s in still_open + signals}
+              if t in data.panel.raw_close}
+    status["open_prices"] = {t: {"price": round(float(c.iloc[-1]), 4), "session": str(c.index[-1].date())}
+                             for t, c in sorted(closes.items()) if len(c)}
     return ({**status, "processed_session": str(session), "processed_at": stamp(now), "message": text,
              "new_signals": len(signals)}, "troppo tardi" if late and live else "ok")
 

@@ -11,13 +11,13 @@ export default function MethodPage() {
   return (
     <>
       <h1>Metodo e stato</h1>
-      <p>Una strategia pubblica segnali solo se dimostra un guadagno medio netto su dati mai usati per costruirla. I criteri sono stati fissati il {day(method.criteria_fixed_on)}, prima di qualsiasi prova.</p>
+      <p>Una strategia pubblica segnali solo se dimostra un guadagno medio netto su dati mai usati per costruirla. I criteri sono stati fissati il {day(method.criteria_fixed_on)}, prima di qualsiasi prova. Inversione e salto sono stati aggiunti dopo aver visto fallire le prime tre strategie, con gli stessi criteri.</p>
       <h2>Strategie provate</h2>
       {method.strategies.map((s) => {
         const passed = s.criteria.filter((c) => c.passed).length;
         return (
           <details key={s.market + s.family}>
-            <summary><strong>{s.label}, {MARKET[s.market]}</strong>. {STATE[state(s.market, s.family)]}, {passed} criteri superati su {s.criteria.length}</summary>
+            <summary><strong>{s.label}, {MARKET[s.market]}</strong>. {STATE[state(s.market, s.family)]}. Criteri superati: {passed} su {s.criteria.length}</summary>
             <p>{s.rule}</p>
             <div style={{ overflowX: "auto" }}>
               <table>

@@ -66,15 +66,15 @@ describe("statistiche", () => {
 });
 
 describe("quotazioni", () => {
-  const signal = { ticker: "ENI.MI", last_close: 10, signal_session: "2026-12-23" };
+  const last = { price: 10, session: "2026-12-23" };
   const reply = (status: number, body: unknown) => (async () => new Response(JSON.stringify(body), { status })) as typeof fetch;
   it("riporta prezzo, fonte e ora", async () => {
-    const q = await quote(signal, reply(200, { chart: { result: [{ meta: { regularMarketPrice: 11, regularMarketTime: 1798459200 } }] } }));
+    const q = await quote("ENI.MI", last, reply(200, { chart: { result: [{ meta: { regularMarketPrice: 11, regularMarketTime: 1798459200 } }] } }));
     expect(q).toMatchObject({ price: 11, live: true, source: "Yahoo Finance" });
   });
   it("se la fonte non risponde torna all'ultima chiusura e lo dichiara", async () => {
     for (const get of [reply(429, {}), reply(200, {}), (async () => { throw new Error("rete"); }) as typeof fetch]) {
-      expect(await quote(signal, get)).toMatchObject({ price: 10, live: false, at: "2026-12-23" });
+      expect(await quote("ENI.MI", last, get)).toMatchObject({ price: 10, live: false, at: "2026-12-23" });
     }
   });
 });
