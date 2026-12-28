@@ -1,6 +1,6 @@
 # Segnali long Italia e USA
 
-Sito personale che, dopo ogni chiusura di borsa, controlla i titoli di FTSE MIB, Mid Cap, STAR e S&P 500 e pubblica eventuali segnali di acquisto con stop, target e data di uscita.
+Sito personale che, dopo ogni chiusura di borsa, controlla i titoli di FTSE MIB, FTSE Italia Mid Cap e S&P 500 e pubblica eventuali segnali di acquisto con stop, target e data di uscita.
 
 **Oggi non pubblica segnali.** Le 5 strategie provate non hanno mostrato un guadagno al netto dei costi. I numeri sono in [research/report.md](research/report.md).
 
