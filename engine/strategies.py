@@ -124,7 +124,8 @@ TEXTS = {
         "Il ritorno sotto il livello appena superato."),
     "forza_relativa": ("Il titolo ha reso più dell'indice negli ultimi mesi e il mercato è in un trend rialzista.",
         "La discesa dell'indice sotto la sua media di lungo periodo."),
-    "inversione": ("Il titolo ha perso molto più dell'indice in cinque sedute, senza notizie evidenti, a mercato agitato.",
+    "inversione": (
+        "In cinque sedute il titolo ha perso molto più dell'indice, senza notizie evidenti, a mercato agitato.",
         "Una notizia negativa sulla società che spiega il calo."),
     "salto": ("Il titolo è salito molto più dell'indice con volumi eccezionali e ha chiuso vicino ai massimi.",
         "Il recupero al ribasso del salto, cioè una discesa sotto lo stop."),
