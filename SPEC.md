@@ -7,7 +7,7 @@ Il testo della richiesta iniziale è la fonte dei requisiti; qui stanno le scelt
 
 | Fase | Stato |
 |---|---|
-| 0. Fonti e specifica | in corso, in attesa di ok |
+| 0. Fonti e specifica | in attesa di ok; Alpaca e Sparcero da provare con chiavi |
 | 1. Dati | da iniziare |
 | 2. Strategie e validazione | da iniziare |
 | 3. Automazione | da iniziare |
@@ -102,7 +102,7 @@ File di configurazione con date di validità. Valori iniziali **da confermare da
 ### Periodi
 
 - Test finale: segnali dal 2024-12-28 al 2026-12-27, una sola esecuzione per strategia e mercato, a parametri congelati. L'esecuzione è registrata in `research/final_test.lock`.
-- Sviluppo: tutto lo storico precedente (USA dal 2016 se confermato, Italia secondo la profondità verificata).
+- Sviluppo: storico precedente, dal 2016 per entrambi i mercati (Italia: Yahoo, verificato; USA: Alpaca, da confermare con le chiavi, altrimenti Yahoo).
 - Walk-forward: addestramento 36 mesi, verifica 6 mesi, passo 6 mesi. Intervallo di 10 sedute tra i due, così nessuna operazione di addestramento si sovrappone alla verifica. Stesso intervallo tra sviluppo e test finale.
 - In addestramento si sceglie la configurazione con il guadagno medio netto più alto tra quelle con almeno 50 operazioni.
 
@@ -171,3 +171,7 @@ Vedi `docs/fonti.md` per quelle sulle fonti.
 
 1. Confermi commissioni e slippage della sezione 5?
 2. Test finale unico per strategia: se una strategia viene cambiata dopo averlo visto, quel periodo non è più utilizzabile. Va bene attendere nuovi dati prima di riprovarla?
+3. Yahoo con chiamata diretta invece di `yfinance`, che si presenta come un browser?
+4. Vuoi provare Sparcero come seconda fonte italiana, sapendo che il gestore non è identificato?
+5. Date future delle trimestrali: nessuna fonte gratuita affidabile trovata. Accetti l'etichetta "data trimestrale non verificata" su tutti i segnali?
+6. Backtest italiano con composizione attuale degli indici e survivorship bias dichiarato: accettabile per promuovere una strategia, oppure solo per la prova?
