@@ -15,7 +15,7 @@ from engine.universe import BENCHMARK, tickers
 market = sys.argv[1]
 folder = Path(".cache/prices") / market
 folder.mkdir(parents=True, exist_ok=True)
-provider = Yahoo(Client(min_interval=1.5))
+provider = Yahoo(Client(min_interval=1.0))
 errors = {}
 for t in [BENCHMARK[market], *tickers(market)]:
     path = folder / f"{t}.pkl"
