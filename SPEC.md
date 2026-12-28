@@ -88,6 +88,20 @@ Griglie fissate in `engine/strategies.py` prima del primo backtest: 36 configura
 | Rottura | chiusura sopra il massimo delle `n` sedute precedenti; volume oltre `vol_mult` volte la mediana a 20 | volume relativo | n 20, 55; vol_mult 1,5, 2; stop 2, 3; target 2, 3 |
 | Forza relativa | rendimento a `n` sedute meno quello dell'indice, positivo e nel quintile alto; indice sopra la sua media a `trend` | rendimento relativo | n 60, 120; trend 200; stop 2, 3; target 2, 3 |
 
+### Secondo giro di ricerca (registrato il 2026-12-28, prima di eseguirlo)
+
+Solo USA, richiesto dall'utente dopo la bocciatura delle prime tre famiglie. Regole operative, costi, periodi e soglie invariati. Il limite di tre famiglie valeva per la prima versione: qui se ne provano altre due, poi ci si ferma.
+
+| Famiglia | Perché dovrebbe funzionare | Condizioni a T | Punteggio | Griglia |
+|---|---|---|---|---|
+| Inversione | chi compra dopo vendite forzate è compensato di più quando il mercato è agitato | rendimento a 5 sedute meno l'indice nella quota `q` più bassa; volatilità dell'indice a 20 sedute oltre `vol_min` volte la sua mediana a 200; nessuna notizia nelle ultime 5 sedute | calo relativo | q 0,05, 0,10; vol_min 1; stop 2, 3; target 1, 2 |
+| Salto con volumi | le notizie importanti sono assorbite con ritardo | rendimento di T meno l'indice oltre `move` ATR; volume oltre `vol_mult` volte la mediana a 20; chiusura nel quarto alto della barra | salto in ATR | move 2, 3; vol_mult 3; stop 2, 3; target 2, 3 |
+
+- "Notizia" = seduta con variazione relativa oltre 3 ATR in valore assoluto e volume oltre 2,5 volte la mediana. ATR della seduta precedente.
+- 16 configurazioni nuove. Per gli USA il Deflated Sharpe conta tutti i 52 tentativi, compresi i 36 del primo giro.
+- I dati 2019-2024 sono già stati visti una volta. L'idea del salto è vicina alla "rottura" USA, unica ad aver battuto gli ingressi casuali: non è un'ipotesi del tutto indipendente. Il controllo pulito resta il test finale.
+- Se entrambe falliscono, non si provano altre varianti sugli stessi dati senza una nuova decisione dell'utente.
+
 ## 5. Costi
 
 File di configurazione con date di validità. Valori iniziali **da confermare dall'utente**:
