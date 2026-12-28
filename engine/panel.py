@@ -44,12 +44,16 @@ def build(market: str, histories: dict[str, History], index: History, members: p
     names = sorted(histories)
     adj: dict[str, dict] = {c: {} for c in ("open", "high", "low", "close", "volume")}
     px: dict[str, dict] = {c: {} for c in ("open", "high", "low", "close")}
-    raw, divs, good, sound = {}, {}, {}, {}
+    raw, divs, good, sound, aged = {}, {}, {}, {}, {}
     for t in names:
         h = histories[t]
         flags = evaluate(h, sessions, WINDOW, market, (others or {}).get(t))
         good[t] = ~flags.any(axis=1)
         sound[t] = ~flags.drop(columns=list(SELECTION)).any(axis=1)
+        # Un titolo quotato da meno di WINDOW sedute non è ammissibile, ma non è un difetto dei dati:
+        # non entra nella quota del 90%. Le barre mancanti successive restano difetti.
+        listed = sessions >= h.bars.index.min()
+        aged[t] = pd.Series(listed.cumsum() >= WINDOW, index=sessions)
         bars = h.bars[~h.bars.index.duplicated()].reindex(sessions)
         a, s = fully_adjusted(bars, h.actions), split_adjusted(bars, h.actions)
         for c in adj:
@@ -68,8 +72,9 @@ def build(market: str, histories: dict[str, History], index: History, members: p
         return pd.DataFrame(d, index=sessions, columns=names)
 
     inside = members.reindex(index=sessions, columns=names, fill_value=False).astype(bool)
-    count = inside.sum(axis=1)
-    share = (frame(sound).astype(bool) & inside).sum(axis=1) / count.where(count > 0, np.nan)
+    counted = inside & frame(aged).astype(bool)
+    count = counted.sum(axis=1)
+    share = (frame(sound).astype(bool) & counted).sum(axis=1) / count.where(count > 0, np.nan)
     eligible = (frame(good).astype(bool) & inside).mul(share >= MIN_VALID_SHARE, axis=0).astype(bool)
     ib = index.bars[~index.bars.index.duplicated()]["close"].reindex(sessions)
     return Panel(market, {k: frame(v) for k, v in adj.items()}, {k: frame(v) for k, v in px.items()},

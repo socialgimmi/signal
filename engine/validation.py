@@ -104,7 +104,8 @@ def folds(sessions: pd.DatetimeIndex) -> list[Fold]:
 
 def final_fold(sessions: pd.DatetimeIndex) -> Fold:
     start = int(sessions.searchsorted(FINAL_START))
-    end = int(sessions.searchsorted(FINAL_END, side="right"))
+    # Solo segnali con tutte e cinque le sedute disponibili: gli altri conterebbero solo se chiusi in anticipo.
+    end = min(int(sessions.searchsorted(FINAL_END, side="right")), len(sessions) - HOLD)
     return Fold((int(sessions.searchsorted(FINAL_START - pd.DateOffset(months=TRAIN_MONTHS))), start - EMBARGO),
                 (start, end))
 
@@ -226,7 +227,7 @@ def criteria(w: dict) -> list[tuple[str, bool]]:
             ("profit factor >= 1,3", w["profit_factor"] >= 1.3), ("Deflated Sharpe >= 0,95", w["dsr"] >= 0.95),
             ("oltre il 95° percentile casuale", w["random_percentile"] > 95),
             ("slippage doppio > 0", w["double_slippage_mean"] > 0),
-            ("parametri ±20% > 0", min(w["varied"].values()) > 0)]
+            ("parametri ±20% > 0", all(v > 0 for v in w["varied"].values()))]
 
 
 def final_test(lab: Lab, family: str) -> dict:

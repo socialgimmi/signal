@@ -43,9 +43,11 @@ def breakout(p: Panel, q: Params) -> pd.DataFrame:
 
 def strength(p: Panel, q: Params) -> pd.DataFrame:
     n, i = round(q["n"]), p.index_close
+    # Media sulle ultime chiusure note: una chiusura mancante dell'indice esclude solo le sedute che la usano.
+    average = i.dropna().rolling(round(q["trend"])).mean().reindex(i.index)
     rel = p.adj["close"].pct_change(n, fill_method=None).sub(i.pct_change(n, fill_method=None), axis=0)
     rank = rel.where(p.eligible).rank(axis=1, pct=True)
-    return rel.where((rel > 0) & (rank > 0.8)).where(i > i.rolling(round(q["trend"])).mean(), axis=0)
+    return rel.where((rel > 0) & (rank > 0.8)).where(i > average, axis=0)
 
 
 @dataclass(frozen=True)

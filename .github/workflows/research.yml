@@ -3,10 +3,10 @@ name: Ricerca
 on:
   workflow_dispatch:
     inputs:
-      final:
-        description: Esegue anche il test finale (una sola volta)
-        type: boolean
-        default: false
+      mode:
+        description: --data = solo qualità; vuoto = walk-forward; --final = anche il test finale, una sola volta
+        type: string
+        default: "--data"
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,7 @@ jobs:
         market: [XMIL, XNYS]
     env:
       PYTHONPATH: .
+      MODE: ${{ inputs.mode }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -35,7 +36,7 @@ jobs:
         with:
           path: .cache/prices
           key: prices-${{ matrix.market }}-20261224
-      - run: uv run python scripts/validate.py ${{ matrix.market }} ${{ inputs.final && '--final' || '' }}
+      - run: uv run python scripts/validate.py ${{ matrix.market }} $MODE
       - uses: actions/upload-artifact@v4
         with:
           name: ricerca-${{ matrix.market }}

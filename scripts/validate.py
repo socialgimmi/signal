@@ -1,6 +1,7 @@
 """Validazione di un mercato dai dati in .cache/. Stampa e salva solo metriche, mai prezzi.
 
-Uso: uv run python scripts/validate.py XMIL|XNYS [--final]
+Uso: uv run python scripts/validate.py XMIL|XNYS [--data | --final]
+--data mostra solo la qualità dei dati, senza calcolare alcun rendimento.
 --final esegue anche il test finale, una sola volta, per le strategie che superano i criteri 1-7.
 """
 import csv
@@ -15,6 +16,7 @@ import pandas as pd
 from engine import calendars
 from engine.costs import CostModel
 from engine.panel import WINDOW, build
+from engine.quality import evaluate
 from engine.universe import BENCHMARK, membership, tickers
 from engine.validation import FAMILIES, FINAL_END, FINAL_START, Lab, all_trials, criteria, final_test, walk_forward
 
@@ -49,6 +51,26 @@ def main() -> None:
         "eligible_mean": round(float(panel.eligible[active].sum(axis=1).mean()), 1),
         "index_missing": int(used.isna().sum()), "window": WINDOW,
     }
+    out.mkdir(exist_ok=True)
+    if "--data" in sys.argv:
+        reasons: dict = {}
+        for t, h in histories.items():
+            listed = (sessions >= h.bars.index.min()).cumsum() >= WINDOW
+            keep = active & listed & members[t].to_numpy()
+            f = evaluate(h, sessions, WINDOW, market)[keep]
+            for y, row in f.groupby(f.index.year).sum().iterrows():
+                for r, n in row.items():
+                    reasons.setdefault(int(y), {}).setdefault(str(r), 0)
+                    reasons[int(y)][str(r)] += int(n)
+            zero = h.bars["volume"].eq(0) & h.bars.index.isin(sessions)
+            if zero.any():
+                data.setdefault("zero_volume_bars", {})[t] = int(zero.sum())
+        days = members[list(histories)][active].groupby(sessions[active].year).sum().sum(axis=1)
+        data["excluded_share_by_year"] = {y: {r: round(n / days[y], 3) for r, n in v.items() if n}
+                                          for y, v in sorted(reasons.items())}
+        data["index_missing_dates"] = [str(d.date()) for d in used.index[used.isna()]][:20]
+        print(json.dumps(data, ensure_ascii=False))
+        return
     costs = CostModel()
     lab = Lab(panel, costs, costs.validation_date(dt.date(2026, 12, 28)))
     trials = all_trials(lab)

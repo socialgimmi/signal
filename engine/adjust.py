@@ -34,6 +34,9 @@ def fully_adjusted(bars: pd.DataFrame, actions: pd.DataFrame) -> pd.DataFrame:
         closes = bars["close"][before].dropna()
         if len(closes):
             previous = float(closes.iloc[-1])
+            # Dividendo per azione nuova: se lo split è nello stesso giorno, anche il prezzo va riportato.
+            for s in actions[(actions["kind"] == "split") & (actions["date"] == a.date)].itertuples():
+                previous /= s.value
             if 0 < a.value < previous:
                 f[before] *= 1 - a.value / previous
     out[PRICES] = out[PRICES].mul(f, axis=0)

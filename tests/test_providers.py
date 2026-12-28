@@ -83,3 +83,9 @@ def test_alpaca_senza_chiavi(monkeypatch):
     monkeypatch.delenv("ALPACA_API_KEY_ID", raising=False)
     with pytest.raises(SourceError):
         Alpaca()
+
+
+def test_split_e_dividendo_nello_stesso_giorno():
+    i = make_sessions(3)
+    a = fully_adjusted(make_bars(i, [100.0, 49, 49]), make_actions((i[1], "split", 2.0), (i[1], "dividend", 1.0)))
+    assert list(a["close"].round(6)) == [49.0, 49.0, 49.0]

@@ -8,7 +8,7 @@ from engine import trades as tr
 from engine.costs import CostModel
 from engine.panel import WINDOW, Panel, build
 from engine.strategies import FAMILIES, candidates, pick
-from engine.validation import Lab, bootstrap_interval, deflated_sharpe, folds
+from engine.validation import Lab, bootstrap_interval, criteria, deflated_sharpe, final_fold, folds
 
 from .helpers import make_actions, make_bars, make_history, make_sessions
 
@@ -160,3 +160,31 @@ def test_statistiche():
     noise = [float(x) for x in rng.normal(0, 0.03, 36)]
     assert deflated_sharpe(rng.normal(0, 0.01, 1500), noise) < 0.5
     assert deflated_sharpe(rng.normal(0.002, 0.01, 1500), noise) > 0.95
+
+
+def test_titolo_di_nuova_quotazione_non_blocca_il_mercato():
+    hs, index, members, i = random_panel(560)
+    late = {t: make_history(h.bars.iloc[290:], h.actions) if n < 5 else h for n, (t, h) in enumerate(hs.items())}
+    p = build("XMIL", late, index, members, i)
+    at = p.eligible.iloc[400]
+    assert at.iloc[5:].all() and not at.iloc[:5].any()
+    assert p.eligible.iloc[290 + WINDOW - 2].sum() == 25 and p.eligible.iloc[290 + WINDOW - 1].all()
+
+
+def test_chiusura_mancante_dell_indice_non_spegne_la_strategia(data):
+    hs, index, members, i = data
+    hole = make_history(index.bars.drop(i[-50]))
+    q = {"n": 60, "trend": 200, "stop": 2, "target": 2}
+    c = candidates(build("XMIL", hs, hole, members, i), "forza_relativa", q).notna().any(axis=1)
+    assert not c.iloc[-50] and c.iloc[-49:].any()
+
+
+def test_test_finale_solo_con_cinque_sedute_disponibili():
+    days = pd.DatetimeIndex(pd.bdate_range("2015-01-01", "2026-12-25"))
+    assert final_fold(days).test[1] == len(days) - 5
+
+
+def test_variante_senza_operazioni_non_passa():
+    w = {"trades": 300, "ci": [0.1, 1], "profit_factor": 2, "dsr": 1, "random_percentile": 99,
+         "double_slippage_mean": 1, "varied": {"a": 0.1, "b": float("nan")}}
+    assert not criteria(w)[-1][1]
