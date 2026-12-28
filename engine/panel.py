@@ -40,7 +40,9 @@ class Panel:
 
 
 def build(market: str, histories: dict[str, History], index: History, members: pd.DataFrame,
-          sessions: pd.DatetimeIndex, others: dict[str, History] | None = None) -> Panel:
+          sessions: pd.DatetimeIndex, others: dict[str, History] | None = None,
+          unreachable: int = 0) -> Panel:
+    """`unreachable`: titoli attesi di cui la fonte non ha risposto. Contano come difetti nella quota del 90%."""
     names = sorted(histories)
     adj: dict[str, dict] = {c: {} for c in ("open", "high", "low", "close", "volume")}
     px: dict[str, dict] = {c: {} for c in ("open", "high", "low", "close")}
@@ -73,7 +75,7 @@ def build(market: str, histories: dict[str, History], index: History, members: p
 
     inside = members.reindex(index=sessions, columns=names, fill_value=False).astype(bool)
     counted = inside & frame(aged).astype(bool)
-    count = counted.sum(axis=1)
+    count = counted.sum(axis=1) + unreachable
     share = (frame(sound).astype(bool) & counted).sum(axis=1) / count.where(count > 0, np.nan)
     eligible = (frame(good).astype(bool) & inside).mul(share >= MIN_VALID_SHARE, axis=0).astype(bool)
     ib = index.bars[~index.bars.index.duplicated()]["close"].reindex(sessions)

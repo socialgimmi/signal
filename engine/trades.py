@@ -30,15 +30,25 @@ def _ahead(a: np.ndarray, k: int) -> np.ndarray:
     return out
 
 
+def levels(p: Panel, stop_atr: float, target_atr: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Stop, target e prezzo massimo di ingresso per ogni seduta e titolo."""
+    c, atr = p.px["close"].to_numpy(float), atr_pct(p).to_numpy(float)
+    return c * (1 - stop_atr * atr), c * (1 + target_atr * atr), c * (1 + MAX_ENTRY_ATR * atr)
+
+
 def simulate(p: Panel, stop_atr: float, target_atr: float) -> Outcomes:
+    return follow(p, *levels(p, stop_atr, target_atr))
+
+
+def follow(p: Panel, stop: np.ndarray, target: np.ndarray, limit: np.ndarray) -> Outcomes:
+    """Segue le operazioni con livelli dati: nel backtest quelli calcolati, dal vivo quelli pubblicati."""
     o, h, low, c = (p.px[k].to_numpy(float) for k in ("open", "high", "low", "close"))
-    div, atr = p.dividends.to_numpy(float), atr_pct(p).to_numpy(float)
+    div = p.dividends.to_numpy(float)
     n, m = c.shape
-    stop, target = c * (1 - stop_atr * atr), c * (1 + target_atr * atr)
     entry = _ahead(o, 1)
     status = np.zeros((n, m), int)
     known = (np.arange(n) + 1 < n)[:, None]
-    cancelled = known & ~(entry <= c * (1 + MAX_ENTRY_ATR * atr))  # anche se manca l'apertura
+    cancelled = known & ~(entry <= limit)  # anche se manca l'apertura
     status[cancelled] = CANCELLED
     active = known & ~cancelled
     exit_, got, days = np.full((n, m), np.nan), np.zeros((n, m)), np.zeros((n, m), int)

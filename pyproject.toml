@@ -2,10 +2,10 @@
 name = "signal-engine"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["exchange-calendars==4.13.4", "index-constitution==2.1.0", "numpy>=2", "pandas>=3,<4", "scipy>=1.14"]
+dependencies = ["exchange-calendars==4.13.4", "index-constitution==2.1.0", "jsonschema>=4.23", "numpy>=2", "pandas>=3,<4", "scipy>=1.14"]
 
 [dependency-groups]
-dev = ["mypy", "pytest", "pytest-xdist", "ruff"]
+dev = ["mypy", "types-jsonschema", "pytest", "pytest-xdist", "ruff"]
 
 [tool.uv]
 package = false

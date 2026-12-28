@@ -10,8 +10,8 @@ Il testo della richiesta iniziale è la fonte dei requisiti; qui stanno le scelt
 | 0. Fonti e specifica | in attesa di ok; Alpaca e Sparcero da provare con chiavi |
 | 1. Dati | completata; Alpaca scritto ma non provato dal vivo (mancano le chiavi) |
 | 2. Strategie e validazione | eseguita in due giri: nessuna strategia promossa; test finale non usato; in attesa di decisione |
-| 3. Automazione | da iniziare |
-| 4. Sito | da iniziare |
+| 3. Automazione | in corso |
+| 4. Sito | in corso |
 | 5. Messa online | da iniziare |
 
 ## 1. Principi
@@ -165,11 +165,15 @@ Probabilità di chiudere con guadagno netto > 0. Calibrazione isotonica o logist
 
 ## 7. JSON
 
-Un solo JSON Schema (`schema/`), validato in Python e in TypeScript.
+Schema unico in `schema/signal.schema.json`, validato in Python alla scrittura e in TypeScript alla costruzione del sito.
 
-- `data/signals/<mercato>/<seduta>.json`: scritto una volta, mai modificato.
-- `data/outcomes/<mercato>/<seduta>.json`: esiti, solo in aggiunta.
-- `data/status.json`: stato corrente, riscritto a ogni esecuzione.
+- `data/signals/<mercato>/<seduta>.json`: scritto una volta, mai modificato. Vuoto se non ci sono segnali.
+- `data/outcomes/<mercato>/<seduta>.json`: esiti stabiliti in quella seduta, solo in aggiunta.
+- `data/status.json`: stato corrente e ultime 30 esecuzioni.
+- `data/method.json`: strategie, criteri e risultati del backtest, scritto da `scripts/report.py`.
+- Un segnale si pubblica solo prima dell'apertura in cui si dovrebbe entrare. Dopo, la seduta risulta elaborata senza segnali.
+- Affidabilità: `alta` senza avvisi, `media` con uno, `bassa` con più di uno. Avvisi: fonte singola, trimestrale non verificata, imposta non verificata o non ancora in vigore. Con le fonti attuali la trimestrale non è mai verificata, quindi `alta` non è raggiungibile.
+- `engine/config/strategies.json` è il registro delle strategie. Lo stato tra prova e attiva si ricava dagli esiti pubblicati.
 
 **Segnale**
 

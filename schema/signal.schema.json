@@ -1,0 +1,763 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "signal",
+ "$defs": {
+  "signal": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "market",
+    "ticker",
+    "company",
+    "currency",
+    "strategy",
+    "strategy_label",
+    "strategy_state",
+    "signal_session",
+    "entry_session",
+    "exit_deadline_session",
+    "last_close",
+    "max_entry",
+    "stop",
+    "target",
+    "atr",
+    "net_risk_reward",
+    "costs",
+    "probability",
+    "probability_note",
+    "reliability",
+    "flags",
+    "reasons",
+    "invalidation",
+    "sources",
+    "chart"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "market": {
+     "enum": [
+      "XMIL",
+      "XNYS"
+     ]
+    },
+    "ticker": {
+     "type": "string"
+    },
+    "company": {
+     "type": "string"
+    },
+    "currency": {
+     "enum": [
+      "EUR",
+      "USD"
+     ]
+    },
+    "strategy": {
+     "type": "string"
+    },
+    "strategy_label": {
+     "type": "string"
+    },
+    "strategy_state": {
+     "enum": [
+      "prova",
+      "attiva"
+     ]
+    },
+    "signal_session": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "entry_session": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "exit_deadline_session": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "last_close": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "max_entry": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "stop": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "target": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "atr": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "net_risk_reward": {
+     "type": "number"
+    },
+    "costs": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "buy",
+      "sell",
+      "tax",
+      "tax_status"
+     ],
+     "properties": {
+      "buy": {
+       "type": "number"
+      },
+      "sell": {
+       "type": "number"
+      },
+      "tax": {
+       "type": "number"
+      },
+      "tax_status": {
+       "type": "string"
+      }
+     }
+    },
+    "probability": {
+     "anyOf": [
+      {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "value",
+        "low",
+        "high",
+        "cases"
+       ],
+       "properties": {
+        "value": {
+         "type": "number"
+        },
+        "low": {
+         "type": "number"
+        },
+        "high": {
+         "type": "number"
+        },
+        "cases": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "probability_note": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "reliability": {
+     "enum": [
+      "alta",
+      "media",
+      "bassa"
+     ]
+    },
+    "flags": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "SINGLE_SOURCE",
+       "EARNINGS_UNVERIFIED",
+       "TAX_UNVERIFIED",
+       "TAX_PENDING"
+      ]
+     }
+    },
+    "reasons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "invalidation": {
+     "type": "string"
+    },
+    "sources": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "retrieved_at",
+       "session"
+      ],
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "retrieved_at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+       },
+       "session": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       }
+      }
+     },
+     "minItems": 1
+    },
+    "chart": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "d",
+       "c"
+      ],
+      "properties": {
+       "d": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "c": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "maxItems": 60
+    }
+   }
+  },
+  "signals_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema_version",
+    "market",
+    "session",
+    "published_at",
+    "signals"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "market": {
+     "enum": [
+      "XMIL",
+      "XNYS"
+     ]
+    },
+    "session": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "published_at": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "signals": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/signal"
+     }
+    }
+   }
+  },
+  "outcome": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "signal_id",
+    "status",
+    "entry_price",
+    "exit_price",
+    "exit_session",
+    "net_return",
+    "index_return",
+    "recorded_at"
+   ],
+   "properties": {
+    "signal_id": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "annullato",
+      "stop",
+      "target",
+      "scadenza"
+     ]
+    },
+    "entry_price": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "exit_price": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "exit_session": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "net_return": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "index_return": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "recorded_at": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    }
+   }
+  },
+  "outcomes_file": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema_version",
+    "market",
+    "outcomes"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "market": {
+     "enum": [
+      "XMIL",
+      "XNYS"
+     ]
+    },
+    "outcomes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/outcome"
+     }
+    }
+   }
+  },
+  "status": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema_version",
+    "generated_at",
+    "markets",
+    "strategies",
+    "runs"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "generated_at": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "markets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "market",
+       "last_completed_session",
+       "processed_session",
+       "processed_at",
+       "publishable",
+       "valid_share",
+       "tickers",
+       "excluded",
+       "new_signals",
+       "message",
+       "sources",
+       "upcoming_closes"
+      ],
+      "properties": {
+       "market": {
+        "enum": [
+         "XMIL",
+         "XNYS"
+        ]
+       },
+       "last_completed_session": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "processed_session": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "processed_at": {
+        "anyOf": [
+         {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "publishable": {
+        "type": "boolean"
+       },
+       "valid_share": {
+        "type": "number"
+       },
+       "tickers": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "excluded": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 0
+        }
+       },
+       "new_signals": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "message": {
+        "type": "string"
+       },
+       "sources": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "upcoming_closes": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "session",
+          "settled_at"
+         ],
+         "properties": {
+          "session": {
+           "type": "string",
+           "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "settled_at": {
+           "type": "string",
+           "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          }
+         }
+        },
+        "minItems": 1
+       }
+      }
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "strategies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "market",
+       "family",
+       "state"
+      ],
+      "properties": {
+       "market": {
+        "enum": [
+         "XMIL",
+         "XNYS"
+        ]
+       },
+       "family": {
+        "type": "string"
+       },
+       "state": {
+        "enum": [
+         "bocciata",
+         "prova",
+         "attiva"
+        ]
+       }
+      }
+     }
+    },
+    "runs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "market",
+       "session",
+       "result"
+      ],
+      "properties": {
+       "at": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+       },
+       "market": {
+        "enum": [
+         "XMIL",
+         "XNYS"
+        ]
+       },
+       "session": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "result": {
+        "enum": [
+         "ok",
+         "già elaborata",
+         "non pubblicabile",
+         "troppo tardi"
+        ]
+       }
+      }
+     },
+     "maxItems": 30
+    }
+   }
+  },
+  "method": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "schema_version",
+    "criteria_fixed_on",
+    "validated_through",
+    "strategies",
+    "data"
+   ],
+   "properties": {
+    "schema_version": {
+     "const": 1
+    },
+    "criteria_fixed_on": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "validated_through": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "strategies": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "market",
+       "family",
+       "label",
+       "study",
+       "rule",
+       "promoted",
+       "trades",
+       "mean",
+       "ci",
+       "win_rate",
+       "win_rate_ci",
+       "profit_factor",
+       "max_drawdown",
+       "random_mean",
+       "criteria"
+      ],
+      "properties": {
+       "market": {
+        "enum": [
+         "XMIL",
+         "XNYS"
+        ]
+       },
+       "family": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       },
+       "study": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "rule": {
+        "type": "string"
+       },
+       "promoted": {
+        "type": "boolean"
+       },
+       "trades": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "mean": {
+        "type": "number"
+       },
+       "ci": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "win_rate": {
+        "type": "number"
+       },
+       "win_rate_ci": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2
+       },
+       "profit_factor": {
+        "type": "number"
+       },
+       "max_drawdown": {
+        "type": "number"
+       },
+       "random_mean": {
+        "type": "number"
+       },
+       "criteria": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "label",
+          "threshold",
+          "value",
+          "passed"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "threshold": {
+           "type": "string"
+          },
+          "value": {
+           "type": "string"
+          },
+          "passed": {
+           "anyOf": [
+            {
+             "type": "boolean"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "data": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "market",
+       "tickers_with_data",
+       "tickers_wanted",
+       "sessions_publishable",
+       "sessions"
+      ],
+      "properties": {
+       "market": {
+        "enum": [
+         "XMIL",
+         "XNYS"
+        ]
+       },
+       "tickers_with_data": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "tickers_wanted": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "sessions_publishable": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "sessions": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

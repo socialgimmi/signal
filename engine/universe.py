@@ -36,3 +36,10 @@ def membership(market: str, sessions: pd.DatetimeIndex, columns: list[str]) -> p
             inside = (sessions >= r.opt_in) & (pd.isna(r.opt_out) | (sessions < r.opt_out))
             out.loc[inside, r.symbol] = True
     return out
+
+
+def current(market: str) -> dict[str, str]:
+    """Titoli di oggi con il nome della società."""
+    if market == "XMIL":
+        return {t: r["company"] for t, r in load_issuers().items()}
+    return {r["symbol"].replace(".", "-"): r["name"] for r in ic.latest("sp500").to_dict("records")}

@@ -1,0 +1,10 @@
+[
+  {"market": "XMIL", "family": "ritracciamento", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XMIL", "family": "rottura", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XMIL", "family": "forza_relativa", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XNYS", "family": "ritracciamento", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XNYS", "family": "rottura", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XNYS", "family": "forza_relativa", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XNYS", "family": "inversione", "state": "bocciata", "params": null, "since": null, "expected_mean": null},
+  {"market": "XNYS", "family": "salto", "state": "bocciata", "params": null, "since": null, "expected_mean": null}
+]
