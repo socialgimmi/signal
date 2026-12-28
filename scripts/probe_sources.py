@@ -64,7 +64,8 @@ def yahoo(only="", seconds=55):
             print(f"{mk} {t:9} {m.get('fullExchangeName')} {m['currency']} dal {day[0]} al {day[-1]} "
                   f"dal2016={len(recent)} null={nulls} vol0={zero} ohlc_incoerenti={bad} "
                   f"div={len(ev.get('dividends', {}))} split={len(ev.get('splits', {}))} "
-                  f"ultimo={dt.datetime.fromtimestamp(m['regularMarketTime'], dt.UTC):%F %H:%MZ} {sec:.1f}s tentativi={codes}", flush=True)
+                  f"ultimo={dt.datetime.fromtimestamp(m['regularMarketTime'], dt.UTC):%F %H:%MZ} "
+                  f"{sec:.1f}s tentativi={codes}", flush=True)
             time.sleep(2)
 
 
@@ -75,7 +76,8 @@ def sec():
             print("SEC", name, "HTTP", code, body[:120])
             continue
         f = json.loads(body)["filings"]["recent"]
-        e = [d for d, form, it in zip(f["filingDate"], f["form"], f["items"]) if form == "8-K" and "2.02" in it]
+        e = [d for d, form, it in zip(f["filingDate"], f["form"], f["items"], strict=True)
+             if form == "8-K" and "2.02" in it]
         print(f"SEC {name} documenti={len(f['form'])} 8-K risultati={len(e)} ultimi={e[:3]} {s:.1f}s")
         time.sleep(0.5)
 
@@ -83,8 +85,9 @@ def sec():
 def alpaca():
     k, s = os.getenv("ALPACA_API_KEY_ID"), os.getenv("ALPACA_API_SECRET_KEY")
     h = {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": s} if k and s else {}
-    code, body, sec_ = get("https://data.alpaca.markets/v2/stocks/bars?symbols=" + ",".join(US).replace("-", ".")
-                           + "&timeframe=1Day&start=2015-01-01&end=2016-01-31&feed=sip&adjustment=raw&limit=10000", h)
+    code, body, sec_ = get(
+        "https://data.alpaca.markets/v2/stocks/bars?symbols=" + ",".join(US).replace("-", ".")
+        + "&timeframe=1Day&start=2015-01-01&end=2016-01-31&feed=sip&adjustment=raw&limit=10000", h)
     print("Alpaca chiavi presenti:", bool(h), "HTTP", code, f"{sec_:.1f}s")
     if code == 200:
         for t, b in json.loads(body)["bars"].items():

@@ -1,0 +1,31 @@
+# Costi con date di validità. Aliquote come frazioni: 0.001 = 0,10%.
+# Commissioni e slippage: valori iniziali proposti, da confermare dall'utente.
+[[market]]
+code = "XMIL"
+from = 2000-01-01
+commission = 0.001
+slippage = 0.001
+
+[[market]]
+code = "XNYS"
+from = 2000-01-01
+commission = 0.001
+slippage = 0.0005
+
+# Imposta italiana sulle transazioni finanziarie: solo acquisti, mercati regolamentati. Fonti: docs/fonti.md
+[[ftt]]
+from = 2014-01-01
+rate = 0.001
+status = "in_force"
+
+[[ftt]]
+from = 2026-01-01
+rate = 0.002
+status = "in_force"
+
+# Legge di bilancio 2027: mancava il voto finale del Senato.
+# Passare a "in_force" solo dopo la pubblicazione in Gazzetta Ufficiale, oppure togliere la voce.
+[[ftt]]
+from = 2027-01-01
+rate = 0.004
+status = "pending"

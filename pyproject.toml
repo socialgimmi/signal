@@ -1,0 +1,26 @@
+[project]
+name = "signal-engine"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["exchange-calendars==4.13.4", "index-constitution==2.1.0", "numpy>=2", "pandas>=3,<4", "scipy>=1.14"]
+
+[dependency-groups]
+dev = ["mypy", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DTZ"]
+
+[tool.mypy]
+files = ["engine", "scripts"]
+ignore_missing_imports = true
+check_untyped_defs = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
