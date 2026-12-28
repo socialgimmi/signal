@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # ultimo commit, non quello di quando l'esecuzione è entrata in coda
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --frozen --no-dev --quiet
       - if: inputs.prova_errore
