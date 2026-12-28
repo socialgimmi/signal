@@ -31,7 +31,8 @@ def load_issuers(path: Path = CONFIG / "issuers.csv") -> dict[str, dict[str, str
         return {r["ticker"]: r for r in csv.DictReader(f)}
 
 
-def tax_status(ticker: str, market: str, issuers: dict[str, dict[str, str]]) -> TaxStatus:
+def tax_status(ticker: str, market: str, issuers: dict[str, dict[str, str]], year: int,
+               mef_years: list[int]) -> TaxStatus:
     """Decide l'emittente (sede legale ed elenco MEF), mai la sola quotazione a Milano."""
     if market != "XMIL":
         return TaxStatus.NOT_ITALIAN_MARKET
@@ -40,12 +41,15 @@ def tax_status(ticker: str, market: str, issuers: dict[str, dict[str, str]]) -> 
         return TaxStatus.UNVERIFIED
     if row["seat_country"] != "IT":
         return TaxStatus.FOREIGN
-    return {"yes": TaxStatus.SMALL, "no": TaxStatus.TAXED}.get(row["mef_exempt"], TaxStatus.UNVERIFIED)
+    if year not in mef_years:
+        return TaxStatus.UNVERIFIED
+    return TaxStatus.SMALL if str(year) in row["exempt_years"].split(";") else TaxStatus.TAXED
 
 
 class CostModel:
     def __init__(self, path: Path = CONFIG / "costs.toml", issuers: dict[str, dict[str, str]] | None = None):
         cfg = tomllib.loads(path.read_text(encoding="utf-8"))
+        self.mef_years = cfg["mef_years"]
         self.market, self.ftt = cfg["market"], sorted(cfg["ftt"], key=lambda r: r["from"])
         self.issuers = load_issuers() if issuers is None else issuers
 
@@ -60,7 +64,7 @@ class CostModel:
             raise ValueError(f"costi non definiti per {market} al {date}")
         row = max(rows, key=lambda r: r["from"])
         side = row["commission"] + row["slippage"] * slippage_multiple
-        status = tax_status(ticker, market, self.issuers)
+        status = tax_status(ticker, market, self.issuers, date.year, self.mef_years)
         rate, pending = self.ftt_rate(date)
         tax = rate if status in (TaxStatus.TAXED, TaxStatus.UNVERIFIED) else 0.0
         return Costs(side + tax, side, tax, status, pending and tax > 0)

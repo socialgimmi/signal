@@ -4,9 +4,9 @@ import pytest
 
 from engine.costs import CostModel, TaxStatus
 
-ISSUERS = {"ENI.MI": {"seat_country": "IT", "mef_exempt": "no"},
-           "PIC.MI": {"seat_country": "IT", "mef_exempt": "yes"},
-           "RACE.MI": {"seat_country": "NL", "mef_exempt": ""}}
+ISSUERS = {"ENI.MI": {"seat_country": "IT", "exempt_years": ""},
+           "PIC.MI": {"seat_country": "IT", "exempt_years": "2026"},
+           "RACE.MI": {"seat_country": "NL", "exempt_years": ""}}
 M = CostModel(issuers=ISSUERS)
 D26, D27 = dt.date(2026, 6, 1), dt.date(2027, 1, 4)
 
@@ -43,3 +43,16 @@ def test_slippage_raddoppiato():
 
 def test_validazione_usa_l_aumento_in_attesa():
     assert M.ftt_rate(M.validation_date(dt.date(2026, 12, 28)))[0] == 0.004
+
+
+def test_esenzione_vale_solo_per_il_suo_anno():
+    assert M.at("PIC.MI", "XMIL", D27).tax_status == TaxStatus.TAXED
+    assert M.at("ENI.MI", "XMIL", dt.date(2025, 6, 2)).tax_status == TaxStatus.UNVERIFIED  # elenco non caricato
+
+
+def test_tabella_reale():
+    m = CostModel()
+    assert len(m.issuers) == 100
+    assert m.at("STLAM.MI", "XMIL", D27).tax_status == TaxStatus.FOREIGN
+    assert m.at("ENEL.MI", "XMIL", D27).tax_status == TaxStatus.TAXED
+    assert m.at("GHC.MI", "XMIL", D27).tax_status == TaxStatus.SMALL

@@ -1,5 +1,8 @@
 # Costi con date di validità. Aliquote come frazioni: 0.001 = 0,10%.
 # Commissioni e slippage: valori iniziali proposti, da confermare dall'utente.
+# Anni di cui è stato caricato in issuers.csv l'elenco MEF degli esenti (scripts/update_italy.py).
+mef_years = [2026, 2027]
+
 [[market]]
 code = "XMIL"
 from = 2000-01-01

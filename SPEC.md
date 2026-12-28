@@ -8,8 +8,8 @@ Il testo della richiesta iniziale è la fonte dei requisiti; qui stanno le scelt
 | Fase | Stato |
 |---|---|
 | 0. Fonti e specifica | in attesa di ok; Alpaca e Sparcero da provare con chiavi |
-| 1. Dati | da iniziare |
-| 2. Strategie e validazione | da iniziare |
+| 1. Dati | completata; Alpaca scritto ma non provato dal vivo (mancano le chiavi) |
+| 2. Strategie e validazione | in corso |
 | 3. Automazione | da iniziare |
 | 4. Sito | da iniziare |
 | 5. Messa online | da iniziare |
@@ -71,13 +71,22 @@ FTSE MIB + FTSE Italia Mid Cap; S&P 500. Composizione storica dove disponibile (
 - Nessun nuovo segnale su un titolo con segnale già aperto per la stessa strategia.
 - Backtest e produzione chiamano la stessa funzione.
 
+- Prezzo massimo di ingresso: chiusura di T + 0,5 ATR. ATR(14) a media semplice, come tutti gli indicatori.
+- Massimo 5 nuovi segnali per strategia, mercato e seduta, scelti per punteggio.
+- Le regole di qualità valgono anche nel backtest, su una finestra di 250 sedute.
+- Dividendi staccati durante la detenzione: accreditati lordi. Imposte personali escluse.
+- Barra assente durante la detenzione: si passa alla successiva; se manca l'ultima, si esce all'ultima chiusura nota.
+- Le trimestrali non sono filtrate nel backtest, perché dal vivo le date future non sono disponibili: filtrarle solo nello storico lo renderebbe migliore del reale. I segnali riportano "data trimestrale non verificata".
+
 ### Famiglie (massimo tre, validate separatamente per mercato)
 
-1. **Ritracciamento**: chiusura sopra la media a 200 sedute, RSI breve in ipervenduto.
-2. **Rottura**: chiusura oltre il massimo di N sedute con volume oltre un multiplo della mediana.
-3. **Forza relativa**: rendimento a N sedute rispetto all'indice nel quintile alto, solo con indice sopra la media a 200 sedute.
+Griglie fissate in `engine/strategies.py` prima del primo backtest: 36 configurazioni in tutto per mercato.
 
-Massimo 4 parametri per famiglia e 24 configurazioni per famiglia e mercato, fissate in un file prima di eseguire.
+| Famiglia | Condizioni a T | Punteggio | Griglia |
+|---|---|---|---|
+| Ritracciamento | chiusura sopra la media a `trend` sedute; RSI(2) sotto `rsi_max` | calo a 3 sedute in ATR | trend 200; rsi_max 5, 10, 15; stop 2, 3 ATR; target 1, 2 ATR |
+| Rottura | chiusura sopra il massimo delle `n` sedute precedenti; volume oltre `vol_mult` volte la mediana a 20 | volume relativo | n 20, 55; vol_mult 1,5, 2; stop 2, 3; target 2, 3 |
+| Forza relativa | rendimento a `n` sedute meno quello dell'indice, positivo e nel quintile alto; indice sopra la sua media a `trend` | rendimento relativo | n 60, 120; trend 200; stop 2, 3; target 2, 3 |
 
 ## 5. Costi
 
@@ -106,13 +115,16 @@ File di configurazione con date di validità. Valori iniziali **da confermare da
 - Walk-forward: addestramento 36 mesi, verifica 6 mesi, passo 6 mesi. Intervallo di 10 sedute tra i due, così nessuna operazione di addestramento si sovrappone alla verifica. Stesso intervallo tra sviluppo e test finale.
 - In addestramento si sceglie la configurazione con il guadagno medio netto più alto tra quelle con almeno 50 operazioni.
 
+- Parametri per il test finale: scelti con la stessa regola sugli ultimi 36 mesi di sviluppo, poi congelati.
+- Quota del 90%: nel backtest si calcola sui titoli di cui la fonte ha lo storico. I titoli cancellati e assenti dalla fonte sono contati e dichiarati a parte.
+
 ### Definizioni
 
 - **Guadagno medio netto**: media dei rendimenti per operazione dopo tutti i costi, a peso uguale. Segnali annullati esclusi e contati a parte.
 - **Bootstrap**: 10.000 ricampionamenti a blocchi di 10 sedute consecutive, sulle date di segnale; seme fisso.
-- **Deflated Sharpe Ratio**: sui rendimenti giornalieri del portafoglio a peso uguale delle posizioni aperte (0 nei giorni senza posizioni). Numero di tentativi = tutte le configurazioni registrate per quel mercato, di tutte le famiglie.
+- **Deflated Sharpe Ratio**: sui rendimenti giornalieri del portafoglio a peso uguale delle posizioni aperte (0 nei giorni senza posizioni). Numero di tentativi e varianza degli Sharpe = tutte le configurazioni registrate per quel mercato, di tutte le famiglie.
 - **Ingressi casuali**: 1.000 simulazioni; per ogni data, stesso numero di titoli estratti tra quelli ammissibili quel giorno, stesse regole di uscita e stessi costi. Si confronta il guadagno medio netto.
-- **Parametri ±20%**: ogni parametro variato da solo, nei due sensi; tutte le varianti devono restare positive.
+- **Parametri ±20%**: ogni parametro della configurazione scelta in ciascuna finestra, variato da solo nei due sensi; tutte le varianti devono restare positive.
 
 ### Criteri di promozione, per strategia e mercato (tutti obbligatori)
 

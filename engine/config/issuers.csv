@@ -1,1 +1,101 @@
-ticker,seat_country,mef_exempt,source,checked_on
+ticker,company,isin,index,seat_country,exempt_years,source,checked_on
+A2A.MI,A2A,IT0001233417,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+AMP.MI,Amplifon,IT0004056880,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+AVIO.MI,Avio,IT0005119810,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+AZM.MI,Azimut,IT0003261697,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BAMI.MI,Banco BPM,IT0005218380,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BC.MI,Brunello Cucinelli,IT0004764699,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BGN.MI,Banca Generali,IT0001031084,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BMED.MI,Banca Mediolanum,IT0004776628,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BMPS.MI,Banca Monte dei Paschi di Siena,IT0005508921,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BPE.MI,BPER Banca,IT0000066123,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BZU.MI,Buzzi,IT0001347308,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+CPR.MI,Campari,NL0015435975,FTSE MIB,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+ENEL.MI,Enel,IT0003128367,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ENI.MI,Eni,IT0003132476,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+FBK.MI,FinecoBank,IT0000072170,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+FCT.MI,Fincantieri,IT0005599938,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+G.MI,Generali,IT0000062072,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+HER.MI,Hera,IT0001250932,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+IG.MI,Italgas,IT0005211237,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+INW.MI,Inwit,IT0005090300,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ISP.MI,Intesa Sanpaolo,IT0000072618,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+LDO.MI,Leonardo,IT0003856405,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+LTMC.MI,Lottomatica Group,IT0005541336,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+MB.MI,Mediobanca,IT0000062957,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+MONC.MI,Moncler,IT0004965148,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+NEXI.MI,Nexi,IT0005366767,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PIRC.MI,Pirelli & C.,IT0005278236,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PRY.MI,Prysmian,IT0004176001,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PST.MI,Poste Italiane,IT0003796171,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+RACE.MI,Ferrari,NL0011585146,FTSE MIB,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+SPM.MI,Saipem,IT0005495657,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SRG.MI,Snam,IT0003153415,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+STLAM.MI,Stellantis,NL00150001Q9,FTSE MIB,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+STMMI.MI,STMicroelectronics,NL0000226223,FTSE MIB,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+TEN.MI,Tenaris,LU2598331598,FTSE MIB,LU,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+TIT.MI,Telecom Italia,IT0005712671,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+TPRO.MI,Technoprobe,IT0005482333,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+TRN.MI,Terna,IT0003242622,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+UCG.MI,UniCredit,IT0005239360,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+UNI.MI,Unipol,IT0004810054,FTSE MIB,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ACE.MI,Acea,IT0001207098,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ANIM.MI,Anima Holding,IT0004998065,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ARN.MI,Alerion,IT0004720733,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ASC.MI,Ascopiave,IT0004093263,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BDB.MI,Banco Desio,IT0001041000,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BFG.MI,B.F.,IT0005187460,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+BRE.MI,Brembo,NL0015001KT6,FTSE Italia Mid Cap,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+CALT.MI,Caltagirone,IT0003127930,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+CE.MI,Credem,IT0003121677,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+CEM.MI,Cementir Holding,NL0013995087,FTSE Italia Mid Cap,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+CIR.MI,CIR,IT0000070786,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+CMB.MI,Cembre,IT0001128047,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+COM.MI,Comer Industries,IT0005246191,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+CRL.MI,Carel Industries,IT0005331019,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+DAN.MI,Danieli & C.,IT0000076502,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+DIA.MI,DiaSorin,IT0003492391,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+DIS.MI,D'Amico International Shipping,LU2592315662,FTSE Italia Mid Cap,LU,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+DLG.MI,De'Longhi,IT0003115950,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ELN.MI,El.En.,IT0005453250,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ENAV.MI,ENAV,IT0005176406,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ERG.MI,ERG,IT0001157020,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+FM.MI,Fiera Milano,IT0003365613,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+GHC.MI,Garofalo Health Care,IT0005345233,FTSE Italia Mid Cap,IT,2026;2027,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+GVS.MI,GVS,IT0005411209,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ICOP.MI,ICOP,IT0001214433,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ICOS.MI,Intercos,IT0005455875,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+IF.MI,Banca Ifis,IT0003188064,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+IOT.MI,Seco,IT0005438046,FTSE Italia Mid Cap,IT,2026,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+IP.MI,Interpump Group,IT0001078911,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+IRE.MI,Iren,IT0003027817,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ITM.MI,Italmobiliare,IT0005253205,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+JUVE.MI,Juventus,IT0005572778,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+LUVE.MI,LU-VE,IT0005107492,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+MAIRE.MI,Maire,IT0004931058,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+MFEA.MI,MFE (azioni A),NL0015001OI1,FTSE Italia Mid Cap,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+MFEB.MI,MFE (azioni B),NL0015001OJ9,FTSE Italia Mid Cap,NL,,https://www.milanofinanza.it/news/piazza-affari-le-azioni-che-non-pagano-la-tobin-tax-e-possono-correre-del-40-202512191306531277,2026-12-28
+MN.MI,Mondadori,IT0001469383,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+MOL.MI,Moltiply Group,IT0004195308,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+NWL.MI,NewPrinces,IT0005385213,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+OROX.MI,Gens Aurea,IT0005713232,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+OVS.MI,OVS,IT0005043507,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PHIL.MI,Philogen,IT0005373789,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PHN.MI,PharmaNutra,IT0005274094,FTSE Italia Mid Cap,IT,2026,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+PIA.MI,Piaggio,IT0003073266,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+RCS.MI,RCS MediaGroup,IT0004931496,FTSE Italia Mid Cap,IT,2027,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+REVO.MI,REVO Insurance,IT0005513202,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+REY.MI,Reply,IT0005282865,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+RWAY.MI,Rai Way,IT0005054967,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SES.MI,Sesa,IT0004729759,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SFER.MI,Salvatore Ferragamo,IT0004712375,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SFL.MI,Safilo Group,IT0004604762,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SL.MI,Sanlorenzo,IT0003549422,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+SOL.MI,SOL,IT0001206769,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+TGYM.MI,Technogym,IT0005162406,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+TIP.MI,Tamburi Investment Partners,IT0003153621,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+TXT.MI,TXT e-solutions,IT0001454435,FTSE Italia Mid Cap,IT,2026,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+WBD.MI,Webuild,IT0003865570,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+WIIT.MI,WIIT,IT0005440893,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+YACHT.MI,Ferretti,IT0005383291,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
+ZV.MI,Zignago Vetro,IT0004171440,FTSE Italia Mid Cap,IT,,ISIN IT; https://www.mef.gov.it/pubblicita_legale/societa_2027.html,2026-12-28
