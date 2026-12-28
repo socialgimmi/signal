@@ -30,7 +30,7 @@ Endpoint `query1.finance.yahoo.com/v8/finance/chart`, 14 titoli italiani e 12 US
 | Prima data nel campione | dal 1986 al 2016 | dal 1970 al 1999 |
 | Tempo per titolo | 0,1-0,2 s | 0,2-0,6 s |
 
-- **Blocchi 429**: dall'ambiente di sviluppo 19 chiamate su 26 rifiutate alla prima serie. Con attese crescenti hanno risposto 6 titoli su 8 e poi 5 su 7. Da GitHub Actions nessuno, ma su una sola esecuzione e 26 titoli: **non dimostra** la tenuta sui circa 600 dell'universo completo.
+- **Blocchi 429**: dall'ambiente di sviluppo 21 chiamate su 26 rifiutate alla prima serie. Con attese crescenti hanno risposto 6 titoli su 8 e poi 5 su 7. Da GitHub Actions nessuno, ma su una sola esecuzione e 26 titoli: **non dimostra** la tenuta sui circa 600 dell'universo completo.
 - **Ritardo**: circa 15 minuti per Milano (ultimo scambio 13:05 UTC, richiesta 13:20 UTC).
 - **Seduta in corso**: la barra di oggi è già presente a mercato aperto. Va scartata.
 - **Rettifiche**: da verificare in fase 1 se la chiusura è già rettificata per gli split. In tal caso il prezzo originale va ricostruito prima del confronto tra fonti.
