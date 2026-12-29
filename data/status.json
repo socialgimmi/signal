@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-28T22:48:42Z",
+ "generated_at": "2026-12-29T07:44:44Z",
  "markets": [
   {
    "market": "XMIL",
@@ -68,13 +68,10 @@
     }
    ],
    "publishable": false,
-   "valid_share": 0.899,
+   "valid_share": 0.0,
    "tickers": 100,
    "excluded": {
-    "ILLIQUID": 36,
-    "INCONSISTENT_BAR": 7,
-    "MISSING_SESSION": 1,
-    "UNEXPLAINED_MOVE": 3
+    "STALE_LAST_BAR": 100
    },
    "new_signals": 0,
    "sources": [
@@ -83,7 +80,7 @@
    "open_prices": {},
    "processed_session": "2026-12-23",
    "processed_at": "2026-12-28T14:57:15Z",
-   "message": "Solo il 90% dei titoli supera i controlli sui dati, meno del 90% richiesto."
+   "message": "Solo il 0% dei titoli supera i controlli sui dati, meno del 90% richiesto."
   },
   {
    "market": "XNYS",
@@ -240,6 +237,12 @@
    "market": "XNYS",
    "session": "2026-12-28",
    "result": "ok"
+  },
+  {
+   "at": "2026-12-29T07:44:44Z",
+   "market": "XMIL",
+   "session": "2026-12-28",
+   "result": "non pubblicabile"
   }
  ]
 }
