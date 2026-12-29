@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-29T18:14:24Z",
+ "generated_at": "2026-12-29T22:42:10Z",
  "markets": [
   {
    "market": "XMIL",
@@ -87,12 +87,8 @@
   },
   {
    "market": "XNYS",
-   "last_completed_session": "2026-12-28",
+   "last_completed_session": "2026-12-29",
    "upcoming_closes": [
-    {
-     "session": "2026-12-29",
-     "settled_at": "2026-12-29T21:45:00Z"
-    },
     {
      "session": "2026-12-30",
      "settled_at": "2026-12-30T21:45:00Z"
@@ -148,23 +144,27 @@
     {
      "session": "2027-01-20",
      "settled_at": "2027-01-20T21:45:00Z"
+    },
+    {
+     "session": "2027-01-21",
+     "settled_at": "2027-01-21T21:45:00Z"
     }
    ],
    "publishable": true,
-   "valid_share": 0.93,
+   "valid_share": 0.926,
    "tickers": 503,
    "excluded": {
-    "INCONSISTENT_BAR": 13,
+    "INCONSISTENT_BAR": 16,
     "MISSING_SESSION": 3,
-    "UNEXPLAINED_MOVE": 22
+    "UNEXPLAINED_MOVE": 21
    },
    "new_signals": 0,
    "sources": [
     "Yahoo Finance"
    ],
    "open_prices": {},
-   "processed_session": "2026-12-28",
-   "processed_at": "2026-12-28T22:48:42Z",
+   "processed_session": "2026-12-29",
+   "processed_at": "2026-12-29T22:42:10Z",
    "message": "Nessuna strategia ha superato la validazione: non si pubblicano segnali operativi."
   }
  ],
@@ -250,6 +250,12 @@
   {
    "at": "2026-12-29T18:14:24Z",
    "market": "XMIL",
+   "session": "2026-12-29",
+   "result": "ok"
+  },
+  {
+   "at": "2026-12-29T22:42:10Z",
+   "market": "XNYS",
    "session": "2026-12-29",
    "result": "ok"
   }
